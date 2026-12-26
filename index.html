@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 12, Dec 26 2026: DJ countdown for 1984 -->
+<!-- version 13, Dec 26 2026: Worship on the Music screen -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -43,6 +43,9 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 .rnow{text-align:center;display:grid;gap:4px;min-height:96px}.rnow span{color:var(--dim);font-size:16px}.rnow b{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.2}#rrank{color:var(--warm)!important;font-weight:600;font-variant-numeric:tabular-nums}
 .rmode{display:flex;justify-content:center;gap:0;background:#ffffff10;border-radius:22px;padding:4px;align-self:center}.rmode button{height:40px;padding:0 22px;border-radius:18px;font-size:16px;font-weight:500;color:var(--dim)}.rmode button[aria-pressed=true]{background:#ffffff26;color:#fff}
 #rnote{text-align:center;color:var(--dim)}
+.rsrc{display:flex;justify-content:center;gap:6px}.rsrc button{height:38px;padding:0 18px;border-radius:19px;font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--dim)}.rsrc button[aria-pressed=true]{color:var(--warm);background:#7fe3dc1a}
+.wy{width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 14px 40px #0009}.wy iframe,#ytp{width:100%;height:100%;border:0}
+#music.w .ry,#music.w .rdec,#music.w .rmode,#music.w #rimg,#music.w #rrank,#music.w .bar,#music.w #rnote+small{display:none!important}
 .otd{padding:6px 20px!important}.otdi{padding:16px 0;border-bottom:1px solid #ffffff14;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.otdi:last-child{border:0}.otdi b{font-size:30px;font-weight:300;letter-spacing:-.03em;color:var(--warm);font-variant-numeric:tabular-nums}.otdi small{color:var(--dim);font-size:14px}.otdi p{grid-column:1/-1;font-size:19px;line-height:1.4;margin-top:6px}
 .otdh{display:block;width:100%;text-align:left;margin-top:22px;padding:18px 20px;border-radius:22px;background:linear-gradient(120deg,#ffffff12,#ffffff06);transition:opacity .8s}.otdh small{color:var(--warm);font-weight:600;font-size:14px;letter-spacing:.02em}.otdh p{font-size:clamp(18px,3.2cqw,22px);line-height:1.4;margin-top:6px}.otdh.fade{opacity:0}#rimg{width:168px;height:168px;border-radius:50%;object-fit:cover;justify-self:center;margin-bottom:8px;box-shadow:0 10px 30px #0008;opacity:0;transition:opacity .6s}#rimg.on{opacity:1}#rfact{font-size:16px;line-height:1.45;color:#cfd8e2;max-width:560px;justify-self:center;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #art{width:min(100%,44cqh);aspect-ratio:1;margin:0 auto;border-radius:26px;overflow:hidden;flex:none;box-shadow:0 24px 50px #000a;transform:scale(.9);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
@@ -55,7 +58,8 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 </style>
 <section class="pg" id="music" aria-label="Music">
 <div class="radio" id="radio">
-<small class="rk">Billboard Hot 100</small>
+<div class="rsrc" role="group" aria-label="Music source"><button id="srcB" aria-pressed="true">Billboard Hot 100</button><button id="srcW" aria-pressed="false">Worship</button></div>
+<div class="wy" id="wy" hidden><div id="ytp"></div></div>
 <div class="ry"><button id="ryP" aria-label="Earlier year"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="ryr">1984</h2><button id="ryN" aria-label="Later year"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="rdec" id="rdec"></div>
 <div class="rnow"><img id="rimg" alt="" hidden><span id="rrank">Press play</span><b id="rt">Pick a year</b><span id="ra"></span><p id="rfact" hidden></p></div>
@@ -440,10 +444,19 @@ function djVoice(){if(djV)return djV;const V=speechSynthesis.getVoices().filter(
 function say(t){return new Promise(res=>{if(!('speechSynthesis' in window)||!t)return res();const u=new SpeechSynthesisUtterance(t);const v=djVoice();if(v)u.voice=v;u.rate=1.02;u.pitch=1;let done=0;const fin=()=>{if(!done){done=1;res()}};u.onend=fin;u.onerror=fin;setTimeout(()=>{if(!speechSynthesis.speaking)fin()},2500);setTimeout(fin,30000);speechSynthesis.cancel();speechSynthesis.speak(u)})}
 async function djIntro(x){const S=djS();if(!S||!djOn)return;const lines=[];if(!djOpen&&rmode=='count'){lines.push(S.open);djOpen=1}if(rmode=='count'&&S.breaks[x.r])lines.push(S.breaks[x.r]);const who=x.a.replace(/\(.*?\)/g,'').trim(),what=x.t.replace(/\(.*?\)/g,'').trim();lines.push(rmode=='count'&&x.r==1?`And here it is. The number one song of ${ry<2000?'nineteen '+['','','','','','fifty','sixty','seventy','eighty','ninety'][Math.floor(ry%100/10)]+(ry%10?'-'+['','one','two','three','four','five','six','seven','eight','nine'][ry%10]:''):ry}. ${who}, with ${what}.`:`${rmode=='count'?'At number':'Number'} ${x.r}${rmode=='count'?'':' for the year'}, ${who}, with ${what}.`);if(S.bits[x.r])lines.push(S.bits[x.r]);$('rnote').textContent='DJ break';await say(lines.join(' '));$('rnote').textContent=`${rl.length} songs from ${ry}.`}
 $('rdj').onclick=()=>{djOn=!djOn;put('dj',djOn);$('rdj').setAttribute('aria-pressed',djOn);if(!djOn)speechSynthesis?.cancel()};
+/* Worship: a list of YouTube songs from the wall's settings, played with YouTube's own player */
+let src='b',yt=null,ytReady=false,wOn=false,wList=[];
+function wLoadApi(){if(window.YT||document.getElementById('ytapi'))return;const t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.head.append(t)}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ytReady=true;yt.cuePlaylist({playlist:wList});setTimeout(()=>yt.setShuffle(true),500)},onStateChange:e=>{wOn=e.data==1;wInfo()},onError:()=>setTimeout(()=>yt.nextVideo(),800)}})};
+function wInfo(){if(src!='w')return;const d=ytReady&&yt.getVideoData?yt.getVideoData():{},t=(d.title||'Worship').replace(/\s*[\(\[].*?[\)\]]/g,''),parts=t.split(/\s+[-|]\s+|\s+\/\/\s+/);$('rt').textContent=parts.length>1&&/worship|kingdom|maverick|elevation|charity|red rocks|crowder|lauren|kari|shawn|leeland|upperroom|passion|downhere|kristene|seu|mcclures|bethel/i.test(parts[0])?parts[1]:parts[0];$('ra').textContent=d.author||'';$('rfact').hidden=true;$('rplayI').setAttribute('d',wOn?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');if(wOn){$('np').hidden=false;$('npT').textContent=$('rt').textContent;$('npS').textContent='Worship'}}
+function setSrc(m){if(m==src)return;src=m;$('srcB').setAttribute('aria-pressed',m=='b');$('srcW').setAttribute('aria-pressed',m=='w');$('music').classList.toggle('w',m=='w');$('wy').hidden=m!='w';
+ if(m=='w'){if(ron){au.pause();try{speechSynthesis.cancel()}catch{}ron=false}wList=(S.worship||[]).slice();if(!wList.length){$('rt').textContent='No worship songs yet';$('ra').textContent='';return}wLoadApi();if(ytReady)yt.cuePlaylist({playlist:wList});$('rt').textContent='Worship';$('ra').textContent=wList.length+' worship favorites'}else{if(ytReady)yt.pauseVideo();rnowT.last=null;rnowT()}}
+$('srcB').onclick=()=>setSrc('b');$('srcW').onclick=()=>setSrc('w');
+
 /* ---------- Billboard Hot 100 radio: a year's songs from Skynet ---------- */
 const au=new Audio();au.preload='auto';let BY=[],ry=+get('ry',1984),rmode=get('rmode','shuffle'),rl=[],rord=[],rpos=0,ron=false;
 const rset=()=>{$('ryr').textContent=ry;$('rdj').hidden=!DJ[ry];$('rdj').setAttribute('aria-pressed',djOn);djOpen=0;$('rshuf').setAttribute('aria-pressed',rmode=='shuffle');$('rcount').setAttribute('aria-pressed',rmode=='count');set('rdec',[1950,1960,1970,1980,1990,2000].map(d=>`<button data-d="${d}" aria-current="${ry>=d&&ry<d+10}">${String(d).slice(2)}s</button>`).join(''))};
-function rnowT(){const x=rl[rord[rpos]];if(x&&x!==rnowT.last){rnowT.last=x;rinfo(x)}if(!x){$('rimg').hidden=true;$('rfact').hidden=true}$('rrank').textContent=x?`#${x.r} in ${ry}`:'Press play';$('rt').textContent=x?x.t:'Pick a year';$('ra').textContent=x?x.a:'';$('rplayI').setAttribute('d',ron?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('rplay').setAttribute('aria-label',ron?'Pause':'Play');
+function rnowT(){if(src=='w')return wInfo();const x=rl[rord[rpos]];if(x&&x!==rnowT.last){rnowT.last=x;rinfo(x)}if(!x){$('rimg').hidden=true;$('rfact').hidden=true}$('rrank').textContent=x?`#${x.r} in ${ry}`:'Press play';$('rt').textContent=x?x.t:'Pick a year';$('ra').textContent=x?x.a:'';$('rplayI').setAttribute('d',ron?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('rplay').setAttribute('aria-label',ron?'Pause':'Play');
  if(ron&&x){$('np').hidden=false;$('npT').textContent=x.t;$('npS').textContent=x.a+', '+ry}else if(!on)$('np').hidden=true}
 async function rload(keep){try{const r=await fetch('/api/billboard/'+ry);if(!r.ok)throw 0;rl=await r.json()}catch{rl=[];$('rnote').textContent=BY.length?'Could not load that year.':'The Billboard folder is not connected yet.';rnowT();return}
  $('rnote').textContent=`${rl.length} songs from ${ry}.`;rord=rl.map((_,i)=>i);if(rmode=='shuffle')for(let i=rord.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[rord[i],rord[j]]=[rord[j],rord[i]]}else rord.reverse();rpos=0;if(!keep)rplayAt(0,ron);else rnowT()}
@@ -451,7 +464,7 @@ function rplayAt(i,go){if(!rl.length)return;rpos=(i+rord.length)%rord.length;con
 function rtoggle(){if(!rl.length){rload();return}if(ron){au.pause();try{speechSynthesis.cancel()}catch{}rplayAt.n=(rplayAt.n||0)+1;ron=false;rnowT()}else{if(!au.src||!au.currentTime)return rplayAt(rpos,1);if(on)stop();au.play().then(()=>{ron=true;rnowT()}).catch(()=>{})}}
 function ryear(y){const ys=BY.map(b=>b.y);if(ys.length){y=Math.max(ys[0],Math.min(ys.at(-1),y));if(!ys.includes(y))y=ys.find(v=>v>=y)||ys.at(-1)}ry=y;put('ry',ry);rset();rload()}
 au.addEventListener('ended',()=>rplayAt(rpos+1,1));au.addEventListener('timeupdate',()=>{if(au.duration)$('rprog').style.width=au.currentTime/au.duration*100+'%'});au.addEventListener('error',()=>{if(ron)setTimeout(()=>rplayAt(rpos+1,1),800)});
-$('rplay').onclick=rtoggle;$('rnext').onclick=()=>rplayAt(rpos+1,ron||1);$('rprev').onclick=()=>au.currentTime>5?au.currentTime=0:rplayAt(rpos-1,ron||1);
+$('rplay').onclick=()=>src=='w'?(ytReady&&(wOn?yt.pauseVideo():yt.playVideo())):rtoggle();$('rnext').onclick=()=>src=='w'?(ytReady&&yt.nextVideo()):rplayAt(rpos+1,ron||1);$('rprev').onclick=()=>src=='w'?(ytReady&&yt.previousVideo()):(au.currentTime>5?au.currentTime=0:rplayAt(rpos-1,ron||1));
 $('ryP').onclick=()=>ryear(ry-1);$('ryN').onclick=()=>ryear(ry+1);$('rdec').onclick=e=>{const b=e.target.closest('button');if(b)ryear(+b.dataset.d+(ry%10))};
 $('rshuf').onclick=()=>{rmode='shuffle';put('rmode',rmode);rset();rload()};$('rcount').onclick=()=>{rmode='count';put('rmode',rmode);rset();rload()};
 const rv=()=>au.volume=($('rvol').value/100)**2;$('rvol').oninput=rv;rv();
