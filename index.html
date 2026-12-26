@@ -103,16 +103,39 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 .up .tt{color:#fff;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.up button>span:last-child{flex:none}
 .quiet a{color:inherit;text-decoration:none;font:inherit}.quiet{display:flex;justify-content:space-between;padding:6px 6px 0}.quiet button{font-size:15px;font-weight:500;color:#fff;padding:0 8px}
 .thermo{display:flex;justify-content:space-between;margin-top:16px;padding:12px 18px;border-radius:18px;background:#ffffff0d}.thermo div{text-align:center}.thermo b{display:block;font-size:24px;font-weight:300;font-variant-numeric:tabular-nums}.thermo small{font-size:13px;color:var(--dim)}.thermo .heat b{color:#ffb36b}.thermo .cool b{color:#8fc7ff}
+html.phone body{display:block!important;height:auto!important;overflow:auto!important}html.phone body>*:not(#phone){display:none!important}#phone{padding:calc(env(safe-area-inset-top) + 24px) 20px 40px;max-width:560px;margin:0 auto}#phone h2{font-size:34px;font-weight:600}#phone .pn{color:var(--dim);margin:6px 0 18px;font-size:15px}
+/* Home as cards */
+#home{padding-top:26px}
+.htop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+#clock{font-size:min(14cqw,84px)!important}#date{font-size:min(4.2cqw,24px)!important;margin-top:6px!important}
+.htop .hw{margin-top:0!important;gap:12px;font-size:15px}.htop .hw b{font-size:min(11cqw,64px)!important}
+#hn:empty{display:none}#hn{margin-top:20px;padding:18px 20px;border-radius:22px;background:linear-gradient(135deg,#ffcf8f2b,#ffcf8f0d);border:1px solid #ffcf8f33}
+#hn small{display:block;color:#ffcf8f;font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
+#hn p{font-size:clamp(20px,3.6cqw,26px);line-height:1.3;font-weight:500;padding:6px 0}#hn p+p{border-top:1px solid #ffffff14}
+.hs{margin-top:10px!important}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.hgrid>*{margin:0!important}
+.hc{border-radius:22px;background:#ffffff0d;padding:16px 18px;min-width:0}.hc>small{display:block;color:var(--dim);font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+#upc:has(#upx:empty){display:none}#upx button{display:block;width:100%;text-align:left;padding:8px 0;min-height:0}#upx button+button{border-top:1px solid #ffffff14}
+#upx .tt{display:block;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#upx span:last-child{display:block;font-size:14px;color:var(--dim)}
+#gb{display:contents}#gb:empty{display:none}#gb .gbb{min-height:0!important;height:100%;border-radius:22px!important;grid-template-columns:36px 1fr 36px!important;gap:8px!important;padding:14px 12px!important}#gb .gbb img{width:36px!important;height:36px!important}#gb .gbb b{font-size:17px!important}#gb .gbb i{white-space:normal!important;font-size:13px!important}
+.hgrid .otdh p{font-size:17px!important;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.hgrid .thermo{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;align-content:center}.hgrid .thermo[hidden]{display:none}
+.hub{gap:8px!important;margin-top:14px!important}.hub button{flex:0 1 auto!important;min-height:44px!important;padding:0 16px;border-radius:22px!important;font-size:15px!important}.hub .late{order:-1}
+#home .up{margin-top:auto;border-top:0}#home .up button{border-radius:18px;background:#ffffff0d;padding:0 16px;margin-top:12px}
 </style>
 <section class="pg" id="home" aria-label="Home">
-<h1 id="clock">12:00</h1><div id="date"></div>
-<button class="hw" data-go="today" id="hwx"></button>
+<div class="htop"><div><h1 id="clock">12:00</h1><div id="date"></div></div><button class="hw" data-go="today" id="hwx"></button></div>
+<div id="hn"></div>
 <div class="hs" id="hs"></div>
 <div class="born" id="born" hidden></div>
-<button class="otdh" id="otdh" data-go="today" hidden><small id="otdk"></small><p id="otdt"></p></button>
+<div class="hgrid">
+<div class="hc" id="upc"><small>Coming up</small><div id="upx"></div></div>
+<div id="gb"></div>
+<button class="otdh hc" id="otdh" data-go="today" hidden><small id="otdk"></small><p id="otdt"></p></button>
+<div class="thermo hc" id="thermo" hidden></div>
+</div>
 <div class="hub" id="hub" hidden></div>
-<div class="thermo" id="thermo" hidden></div>
-<div class="up"><div id="gb"></div><div id="hn"></div><div id="upx"></div><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
+<div class="up"><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
 <div class="quiet"><a id="askc" hidden target="_blank" rel="noopener">Ask Claude</a><button id="saver">Screen saver</button><button id="tri">Trivia</button><button id="spc">Special days</button></div>
 </section>
 
@@ -370,7 +393,7 @@ function cal(){const D=DD();$('month').textContent=D[di].toLocaleDateString('en-
  set('upx',rows.sort((a,b)=>a.at-b.at).map(x=>`<button data-go="${x.go}"><span class="tt">${esc(x.t)}</span><span>${esc(x.r)}</span></button>`).join(''))}
 $('week').onclick=e=>{const b=e.target.closest('button');if(b){di=+b.dataset.d;cal()}};
 const post=o=>fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(n=>{S.notes=n;board();return 1}).catch(()=>toast("Couldn't save that note"));
-function board(){const N=(S.notes||[]).at(-1);set('hn',N?`<button data-go="calendar"><span class="tt">${esc(N.text)}</span><span>Note</span></button>`:'');set('notes',(S.notes||[]).map(n=>`<p><span>${esc(n.text)}</span><button data-n="${esc(n.id)}" aria-label="Clear ${esc(n.text)}">Clear</button></p>`).join('')||'<p style="padding:10px 0;color:var(--dim);font-weight:400">Nothing posted</p>')}
+function board(){const N=(S.notes||[]).at(-1);set('hn',N?'<small>Family notes</small>'+(S.notes||[]).slice(-4).reverse().map(n=>`<p>${esc(n.text)}</p>`).join(''):'');set('notes',(S.notes||[]).map(n=>`<p><span>${esc(n.text)}</span><button data-n="${esc(n.id)}" aria-label="Clear ${esc(n.text)}">Clear</button></p>`).join('')||'<p style="padding:10px 0;color:var(--dim);font-weight:400">Nothing posted</p>')}
 $('notes').onclick=e=>{const b=e.target.closest('button');if(b)post({remove:b.dataset.n})};
 $('note').value=get('draft','');$('note').oninput=()=>put('draft',$('note').value);
 $('nf').onsubmit=async e=>{e.preventDefault();const v=$('note').value.trim();if(v&&await post({text:v})){$('note').value='';put('draft','')}$('note').blur()};
@@ -508,5 +531,6 @@ $('hub').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b||hubBusy
  try{const q=await fetch('/api/harmony',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hub,id})});if(!q.ok)throw 0;h.current=id;toast(id=='-1'?'Turning off the '+r.toLowerCase():r=='Theater'?'Starting the theater. It will be ready when you get down there.':'Turning on the living room TV')}catch{toast("Couldn't reach the "+r.toLowerCase()+" remote")}hubBusy=0;hubUI()};
 function thermoUI(){const T=S.thermostat,el=$('thermo');if(!T||!T.zones?.length){el.hidden=true;return}const nm=n=>n.replace(/^Master /,'').replace(/ Floor$/,'').replace(/^Upper.*/,'Upstairs');
  el.innerHTML=T.zones.map(z=>`<div class="${z.op=='heating'?'heat':z.op=='cooling'?'cool':''}"><b>${Math.round(z.temp)}°</b><small>${esc(nm(z.name))}</small></div>`).join('');el.hidden=false}
+if(/[?&]notes\b/.test(location.search)){const c=$('nf').closest('.card'),w=document.createElement('main');w.id='phone';w.innerHTML='<h2>Family notes</h2><p class="pn">Notes show on the kitchen wall. This page works on home Wi-Fi.</p>';w.append(c);document.body.append(w);document.documentElement.classList.add('phone');document.title='Family notes';sleep=()=>{};goNight=()=>{}}
 }
 </script></body></html>
