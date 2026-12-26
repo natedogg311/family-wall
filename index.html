@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 16, Dec 26 2026: scan dates from 2012 hidden, folder year used instead -->
+<!-- version 17, Dec 26 2026: this-day photos sprinkled in -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -387,7 +387,7 @@ $('tri').onclick=()=>{$('today').scrollTop=$('th').offsetTop-20;go('today')};
 /* ---------- photos: kept only in this browser ---------- */
 const demo=[['Winter moon','moon'],['Northern lights','aurora'],['Last light on the lake','sunset'],['First snow','snow'],['Stars over the water','stars']].map(([c,n])=>({u:`v/${n}.jpg`,c,s:'Sample picture until photos are added to the NAS.'}));
 let mine=[],psig='';const pcap=f=>{const d=f.split('/');if(d.length<2)return'';const n=d[0],m=n.match(/^(\d{4})-(\d{2})-(\d{2})/);if(n=='Wall')return'';if(m)return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});return n};
-function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);if(g==psig)return;psig=g;mine=p.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(([,x])=>{const fy=+((x.f.match(/(?:^|[^\d])((?:19[4-9]|20[0-2])\d)(?!\d)/)||[])[1]||0);if(x.d&&(/^2012-1[012]/.test(x.d)||(fy&&fy<+x.d.slice(0,4))))x={...x,d:''};const dt=x.d?new Date(+x.d.slice(0,4),x.d.slice(5,7)-1,+x.d.slice(8,10)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'',fo=pcap(x.f)||(fy?String(fy):'');return{u:'/photos/'+x.f.split('/').map(encodeURIComponent).join('/'),c:dt,s:dt&&/^\w+ \d+, \d{4}$/.test(fo)?'':fo}});photo(0)}
+function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);if(g==psig)return;psig=g;mine=p.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(([,x])=>{const fy=+((x.f.match(/(?:^|[^\d])((?:19[4-9]|20[0-2])\d)(?!\d)/)||[])[1]||0);if(x.d&&(/^2012-1[012]/.test(x.d)||(fy&&fy<+x.d.slice(0,4))))x={...x,d:''};const dt=x.d?new Date(+x.d.slice(0,4),x.d.slice(5,7)-1,+x.d.slice(8,10)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'',fo=pcap(x.f)||(fy?String(fy):'');return x.otd&&x.d?{u:'/photos/'+x.f.split('/').map(encodeURIComponent).join('/'),c:'This day in '+x.d.slice(0,4),s:dt,o:1}:{u:'/photos/'+x.f.split('/').map(encodeURIComponent).join('/'),c:dt,s:dt&&/^\w+ \d+, \d{4}$/.test(fo)?'':fo}});{const O=mine.filter(m=>m.o),N=mine.filter(m=>!m.o),M=[];let k=0;for(const m of N){M.push(m);if(O.length&&M.length%5==4)M.push(O[k++%O.length])}mine=M.length?M:mine}photo(0)}
 let dead,pi=0;const list=()=>mine.length?mine:demo;
 function frame(u,alt){const f=document.createElement('div'),bg=new Image(),im=new Image();f.className='fr';bg.className='bg';bg.alt='';bg.src=u;im.className='fg';im.alt=alt||'';im.src=u;f.append(bg,im);return f}
 function show(box,i){const L=list(),im=frame(L[i].u,L[i].c);const el=$(box);el.append(im);im.offsetWidth;im.className='fr on';setTimeout(()=>{while(el.children.length>1&&el.firstChild!=im)el.firstChild.remove()},1300)}
