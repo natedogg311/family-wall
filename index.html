@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 14, Dec 26 2026: photo dates, birth-year card on birthdays -->
+<!-- version 15, Dec 26 2026: whole photos with a soft blurred fill -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -171,7 +171,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 
 <style>
 #photos{padding:0;position:relative;overflow:hidden;background:#05080d}
-#photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s,transform 7s linear}#photos img.on{opacity:1;transform:none}
+#photos .fr{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}#photos .fr.on{opacity:1}.fr img{position:absolute;inset:0;width:100%;height:100%}.fr .bg{object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}.fr .fg{object-fit:contain;transform:scale(1.03);transition:transform 8s linear}.fr.on .fg{transform:none}
 #photos .cap{position:absolute;inset:auto 0 0;padding:90px 24px 100px;background:linear-gradient(transparent,#000c)}
 #photos .cap b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
 .file{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #fff}
@@ -187,7 +187,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 #sleep{position:absolute;inset:0;width:100%;text-align:center;display:block;padding:0;cursor:pointer}
 #sc{display:block;position:absolute;inset:9% 0 auto;font-size:min(25cqw,150px);font-weight:200;letter-spacing:-.06em;line-height:1}
 #sleep p{position:absolute;inset:auto 24px 30px;font-size:15px;color:#ffffffc4;animation:bye 1s 5s forwards}@keyframes bye{to{opacity:0}}
-#vids,#vids>*{position:absolute;inset:0;width:100%;height:100%;display:block}#vids{background:#05080d}#vids::after{content:'';position:absolute;inset:0;background:linear-gradient(#0007,#0000 38% 74%,#0007)}#vids>*{object-fit:cover;opacity:0;transition:opacity 1.8s}#vids>*.on{opacity:1}
+#vids,#vids>*{position:absolute;inset:0;width:100%;height:100%;display:block}#vids{background:#05080d}#vids::after{content:'';position:absolute;inset:0;background:linear-gradient(#0007,#0000 38% 74%,#0007)}#vids>*{object-fit:cover;opacity:0;transition:opacity 1.8s}#vids>.fr img{position:absolute;inset:0;width:100%;height:100%}#vids>*.on{opacity:1}
 #days{position:absolute;inset:0;background:radial-gradient(120cqw 70cqh at 100% 0,#2a2c74,#0000 70%),radial-gradient(110cqw 60cqh at 0 100%,#0d4a5a,#0000 70%),#05080e;padding:30px 24px 26px;display:flex;flex-direction:column;animation:in .5s;overflow-y:auto}#days>p{color:var(--dim);margin:8px 0 22px;font-size:17px}
 #days button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;min-height:76px;padding:24px 0;border-top:1px solid #ffffff1f}#days b{font-size:24px;font-weight:600;letter-spacing:-.02em}#days span{color:var(--dim);text-align:right}#days #dc{margin-top:auto;justify-content:center;font-weight:500;min-height:48px;padding:12px;border-radius:24px;background:#ffffff1a;border:0}
 #fest{position:absolute;inset:0;background:#05080e;animation:in .7s;text-align:center}#ft{position:absolute;inset:auto 24px 92px}#fest h2{font-size:min(11.500cqw,68px);letter-spacing:-.045em;font-variant-numeric:tabular-nums}#fest p{font-size:17px;line-height:1.45;margin:10px auto 0;max-width:34ch;color:#e3eaf2}#fest .pbtn{position:absolute;inset:auto 0 24px;justify-content:center}
@@ -197,7 +197,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 #party>*{position:relative}#party #fx{position:absolute;pointer-events:none;z-index:2}
 #party h2{font-weight:700;font-size:min(17cqw,100px);letter-spacing:-.05em;margin:0;line-height:1;overflow-wrap:anywhere}#party h2 small{display:block;font-size:min(5.6cqw,30px);font-weight:500;letter-spacing:-.01em;color:#ffd9a3;margin-bottom:4px}
 #pshow{width:min(100%,46cqh);aspect-ratio:1;margin-top:18px;flex:0 1 auto;min-height:0}
-#pfr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:30px;box-shadow:0 26px 60px #000b}#pfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1s,transform 6s linear}#pfr img.on{opacity:1;transform:none}
+#pfr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:30px;box-shadow:0 26px 60px #000b}#pfr .fr{position:absolute;inset:0;opacity:0;transition:opacity 1s}#pfr .fr.on{opacity:1}
 #cake{padding:0;width:min(44cqw,24cqh);margin-top:auto;flex:none}#cake svg{display:block;width:100%}
 #cake .fl{animation:fl .5s infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes fl{to{transform:scale(.82,1.12) rotate(4deg)}}#cake.out .fl{display:none}
 #party .pbtn{z-index:3;margin-top:8px}#party input{width:120px;height:44px;border:0;text-align:center;font-size:16px}
@@ -298,7 +298,7 @@ let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on')
 let VD=[['moon','Winter moon'],['snow','Falling snow'],['aurora','Northern lights'],['sunset','Lake sunset'],['stars','Stars over the lake'],['fire','Fireplace']];
 let idle,asleep=false,vi=+get('vi',0)%VD.length||0,vt,px=0;
 let lastPoke=Date.now();function poke(){lastPoke=Date.now();clearTimeout(idle);idle=setTimeout(()=>{if($('party').hidden&&$('fest').hidden&&$('days').hidden&&!/INPUT/.test(document.activeElement.tagName)){const h=new Date().getHours();if(h>=18||nightTime())sleep()}},900000)}
-function film(i,say){if(mine.length){const old=[...$('vids').children],q=mine[(Math.floor(Math.random()*mine.length))],v=document.createElement('img');v.src=q.u;v.alt='';v.className='ph';$('vids').append(v);v.offsetWidth;v.className='ph on';setTimeout(()=>old.forEach(o=>o.remove()),1900);if(say){$('sp').textContent=[q.c,q.s].filter(Boolean).join(' · ')||'Family photos';$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(0),12000);return}if(F('bing')&&!VD.some(v=>v[0]=='bing'))VD.push(['bing','Photo of the day']);vi=(i+VD.length)%VD.length;put('vi',vi);const old=[...$('vids').children],still1=VD[vi][0]=='bing',v=document.createElement(still1?'img':'video');if(still1){v.src='/bing.jpg?'+F('bing').id;v.alt='';VD[vi][1]=F('bing').title}else Object.assign(v,{muted:true,loop:true,playsInline:true,poster:`v/${VD[vi][0]}.jpg`,src:`v/${VD[vi][0]}.mp4`});v.setAttribute('muted','');$('vids').append(v);if(!still&&!still1)v.play().catch(()=>{});v.offsetWidth;v.className='on';setTimeout(()=>old.forEach(o=>{o.pause?.();o.remove()}),1900);if(say){$('sp').textContent=VD[vi][1];$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(vi+1),40000)}
+function film(i,say){if(mine.length){const old=[...$('vids').children],q=mine[(Math.floor(Math.random()*mine.length))],v=frame(q.u,'');$('vids').append(v);v.offsetWidth;v.className='fr on';setTimeout(()=>old.forEach(o=>o.remove()),1900);if(say){$('sp').textContent=[q.c,q.s].filter(Boolean).join(' · ')||'Family photos';$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(0),12000);return}if(F('bing')&&!VD.some(v=>v[0]=='bing'))VD.push(['bing','Photo of the day']);vi=(i+VD.length)%VD.length;put('vi',vi);const old=[...$('vids').children],still1=VD[vi][0]=='bing',v=document.createElement(still1?'img':'video');if(still1){v.src='/bing.jpg?'+F('bing').id;v.alt='';VD[vi][1]=F('bing').title}else Object.assign(v,{muted:true,loop:true,playsInline:true,poster:`v/${VD[vi][0]}.jpg`,src:`v/${VD[vi][0]}.mp4`});v.setAttribute('muted','');$('vids').append(v);if(!still&&!still1)v.play().catch(()=>{});v.offsetWidth;v.className='on';setTimeout(()=>old.forEach(o=>{o.pause?.();o.remove()}),1900);if(say){$('sp').textContent=VD[vi][1];$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(vi+1),40000)}
 function special(){const d=new Date(),k=(d.getMonth()+1)*100+d.getDate();return k==1225||k==1224&&d.getHours()>=15?'xmas':k==1231&&d.getHours()>=12?'ny':''}
 function sleep(){if(nightTime()){goNight();return}const m=special();if(m){fest(m,1);return}asleep=true;$('wall').classList.add('asleep');$('sleep').hidden=false;$('sp').textContent='Tap to wake. Swipe for another scene.';film(vi)}
 $('sleep').addEventListener('pointerdown',e=>px=e.clientX);
@@ -389,7 +389,8 @@ const demo=[['Winter moon','moon'],['Northern lights','aurora'],['Last light on 
 let mine=[],psig='';const pcap=f=>{const d=f.split('/');if(d.length<2)return'';const n=d[0],m=n.match(/^(\d{4})-(\d{2})-(\d{2})/);if(n=='Wall')return'';if(m)return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});return n};
 function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);if(g==psig)return;psig=g;mine=p.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(([,x])=>{const dt=x.d?new Date(+x.d.slice(0,4),x.d.slice(5,7)-1,+x.d.slice(8,10)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'',fo=pcap(x.f);return{u:'/photos/'+x.f.split('/').map(encodeURIComponent).join('/'),c:dt,s:dt&&/^\w+ \d+, \d{4}$/.test(fo)?'':fo}});photo(0)}
 let dead,pi=0;const list=()=>mine.length?mine:demo;
-function show(box,i){const L=list(),im=new Image();im.alt=L[i].c;im.src=L[i].u;const el=$(box);el.append(im);im.offsetWidth;im.className='on';setTimeout(()=>{while(el.children.length>1&&el.firstChild!=im)el.firstChild.remove()},1300)}
+function frame(u,alt){const f=document.createElement('div'),bg=new Image(),im=new Image();f.className='fr';bg.className='bg';bg.alt='';bg.src=u;im.className='fg';im.alt=alt||'';im.src=u;f.append(bg,im);return f}
+function show(box,i){const L=list(),im=frame(L[i].u,L[i].c);const el=$(box);el.append(im);im.offsetWidth;im.className='fr on';setTimeout(()=>{while(el.children.length>1&&el.firstChild!=im)el.firstChild.remove()},1300)}
 function photo(n){const L=list();pi=(n+L.length)%L.length;show('frames',pi);$('pcap').textContent=L[pi].c;$('psub').textContent=L[pi].s;0}
 $('pn').onclick=()=>photo(pi+1);$('pp').onclick=()=>photo(pi-1);
 setInterval(()=>{if(!$('party').hidden){pi=(pi+1)%list().length;show('pfr',pi)}else if(cur=='photos'&&!asleep)photo(pi+1)},5000);
