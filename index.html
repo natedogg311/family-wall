@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 18, Dec 26 2026: TV button through the Harmony Hub -->
+<!-- version 19, Dec 26 2026: Ask Claude button (shown once a chat link is set) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -101,7 +101,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 #hx{display:block;margin-top:4px;color:var(--dim)}.hero .lg{width:56px;height:56px;object-fit:contain;vertical-align:middle;margin:0 10px}.hs div{text-align:center;font-size:18px;font-variant-numeric:tabular-nums}.hs small{display:block;font-size:13px;margin-bottom:2px}
 .up button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;font-size:18px;font-weight:500;text-align:left}.up span{color:var(--dim);font-weight:400;white-space:nowrap}
 .up .tt{color:#fff;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.up button>span:last-child{flex:none}
-.quiet{display:flex;justify-content:space-between;padding:6px 6px 0}.quiet button{font-size:15px;font-weight:500;color:#fff;padding:0 8px}
+.quiet a{color:inherit;text-decoration:none;font:inherit}.quiet{display:flex;justify-content:space-between;padding:6px 6px 0}.quiet button{font-size:15px;font-weight:500;color:#fff;padding:0 8px}
 </style>
 <section class="pg" id="home" aria-label="Home">
 <h1 id="clock">12:00</h1><div id="date"></div>
@@ -111,7 +111,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <button class="otdh" id="otdh" data-go="today" hidden><small id="otdk"></small><p id="otdt"></p></button>
 <div class="hub" id="hub" hidden></div>
 <div class="up"><div id="gb"></div><div id="hn"></div><div id="upx"></div><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
-<div class="quiet"><button id="saver">Screen saver</button><button id="tri">Trivia</button><button id="spc">Special days</button></div>
+<div class="quiet"><a id="askc" hidden target="_blank" rel="noopener">Ask Claude</a><button id="saver">Screen saver</button><button id="tri">Trivia</button><button id="spc">Special days</button></div>
 </section>
 
 <style>
@@ -375,7 +375,7 @@ $('nf').onsubmit=async e=>{e.preventDefault();const v=$('note').value.trim();if(
 function reading(){
  const d=new Date();$('hd').textContent='On '+d.toLocaleDateString('en-US',{month:'long',day:'numeric'});const HI=F('history')?.items||[],ago=y=>d.getFullYear()-y;set('hist',HI.map(h=>`<div class="otdi"><b>${h.y}</b><small>${ago(h.y)==1?'Last year':ago(h.y)+' years ago'}</small><p>${esc(h.t)}</p></div>`).join('')||'<div class="it">Nothing yet</div>');otdHome();
  $('wn').textContent=(old('weather',2)&&F('weather')?'The weather has not updated in over two hours. ':'')+'Weather from Open-Meteo. History from Wikipedia. Trivia from The Trivia API.'}
-async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album();bornCard();hubUI()}catch{}weather();scores();cal();board();reading()}
+async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album();bornCard();hubUI();{const u=S.assistant||'',k=$('askc');k.hidden=!/^https:\/\/claude\.ai\//.test(u);if(!k.hidden)k.href=u}}catch{}weather();scores();cal();board();reading()}
 
 /* ---------- trivia: first choice is right, shuffled on screen ---------- */
 const MNQ=[["Which team beat the Vikings in their first Super Bowl, in January 1970?", ["Chiefs", "Dolphins", "Steelers", "Raiders"], "Kansas City won Super Bowl IV, 23 to 7."], ["Super Bowl LII was played in Minneapolis. Who won?", ["Eagles", "Patriots", "Falcons", "Seahawks"], "Philadelphia beat New England 41 to 33 in February 2018."], ["The Twins won the World Series in 1987 and what other year?", ["1991", "1984", "1995", "2002"], "They beat the Braves in seven games."], ["On the shortest day of the year, about how much daylight does Minneapolis get?", ["Just under 9 hours", "Just under 7 hours", "About 10 hours", "About 11 hours"], "In late June it gets more than 15 and a half."]];let TQ=MNQ,tday='';
