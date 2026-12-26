@@ -105,6 +105,9 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 .thermo{display:flex;justify-content:space-between;margin-top:16px;padding:12px 18px;border-radius:18px;background:#ffffff0d}.thermo div{text-align:center}.thermo b{display:block;font-size:24px;font-weight:300;font-variant-numeric:tabular-nums}.thermo small{font-size:13px;color:var(--dim)}.thermo .heat b{color:#ffb36b}.thermo .cool b{color:#8fc7ff}
 html.phone body{display:block!important;height:auto!important;overflow:auto!important}html.phone body>*:not(#phone){display:none!important}#phone{padding:calc(env(safe-area-inset-top) + 24px) 20px 40px;max-width:560px;margin:0 auto}#phone h2{font-size:34px;font-weight:600}#phone .pn{color:var(--dim);margin:6px 0 18px;font-size:15px}
 /* Home as cards */
+#gb .gcard{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 12px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 60%,#0000),#ffffff0a 55%,color-mix(in srgb,var(--b) 45%,#0000))!important}
+#gb .gcard .gl{display:flex;align-items:center;gap:14px;margin-bottom:6px}#gb .gcard .gl img{width:42px!important;height:42px!important;object-fit:contain}#gb .gcard .gl em{font-style:normal;font-size:14px;color:#ffffffaa}#gb .gcard .gl .sc{font-size:28px;font-weight:600}
+#gb .gcard b{font-size:16px!important;font-weight:600;color:#fff}#gb .gcard .gw{font-size:18px;font-weight:600;color:#fff}#gb .gcard i{font-style:normal;font-size:13px!important;color:#dfe6ee;margin:0!important}
 .groc ul{list-style:none;padding:0;margin:4px 0 0}.groc li{font-size:17px;font-weight:500;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.groc li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffcf8f;margin-right:10px;vertical-align:middle}.groc em{font-style:normal;font-size:14px;color:var(--dim)}
 #home{padding-top:26px}
 .htop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
@@ -468,7 +471,8 @@ async function gx(t,g){const k=g.id,c=GX[k];if(c&&Date.now()-c.at<(g.state=='in'
 const soonG=()=>(F('scores')||[]).map(t=>({t,g:cur1(t)})).filter(x=>x.g&&LG[x.t.name]&&(x.g.state=='in'||Date.parse(x.g.at)-Date.now()<30*36e5)).sort((a,b)=>(b.g.state=='in')-(a.g.state=='in')||Date.parse(a.g.at)-Date.parse(b.g.at)).slice(0,2);
 async function gbar(){const L=soonG(),out=[];let hx='';for(const p of L){const g=p.g,at=new Date(g.at),x=await gx(p.t,g);if(!x)continue;const live=g.state=='in',when=live?x.st:(day(at)+' at ').replace('Today at ',at.getHours()>=17?'Tonight ':'Today ')+hm(at),info=[when,x.tv,live?'':x.odds].filter(Boolean);
  if(p===pickGame()?.t||pickGame()?.t===p.t)hx=[x.tv,live?'':x.odds].filter(Boolean).join(' · ');
- out.push(`<button data-go="scores" class="gbb" style="--a:${esc(x.ca)};--b:${esc(x.cb)}" aria-label="${esc(p.t.name+' '+(g.home?'vs':'at')+' '+g.opp+', '+info.join(', '))}"><img src="${esc(x.a)}" alt=""><div><b>${live?`<span class="sc">${esc(x.ms)} – ${esc(x.os)}</span>`:`${esc(p.t.name)} ${g.home?'vs':'at'} ${esc(g.opp)}`}</b><i>${info.map(esc).join(' · ')}</i></div><img src="${esc(x.b)}" alt=""></button>`)}
+ const sub=[x.tv,live?'':(x.odds||'').split(',')[0]].filter(Boolean).join(' · ');
+ out.push(`<button data-go="scores" class="gbb gcard" style="--a:${esc(x.ca)};--b:${esc(x.cb)}" aria-label="${esc(p.t.name+' '+(g.home?'vs':'at')+' '+g.opp+', '+info.join(', '))}"><span class="gl"><img src="${esc(x.a)}" alt="">${live?`<span class="sc">${esc(x.ms)}–${esc(x.os)}</span>`:`<em>${g.home?'vs':'at'}</em>`}<img src="${esc(x.b)}" alt=""></span><b>${esc(p.t.name)} ${g.home?'vs':'at'} ${esc(g.opp)}</b><span class="gw">${esc(when)}</span>${sub?`<i>${esc(sub)}</i>`:''}</button>`)}
  set('gb',out.join(''));const h=$('hx');if(h)h.textContent=hx}
 setInterval(gbar,30000);setTimeout(gbar,1500);
 /* DJ between songs: a short script per year, read by the iPad's voice */
