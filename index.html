@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 10, Dec 26 2026: family photos from the whole photo share, dated captions -->
+<!-- version 11, Dec 26 2026: On this day on Home, no headlines, song first on Music -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,12 +37,14 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <style>
 #music{display:flex;flex-direction:column;gap:18px}
 .radio{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:center}.rk{color:var(--warm);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px;text-align:center}
-.ry{display:flex;align-items:center;justify-content:center;gap:18px}.ry h2{font-size:min(26cqw,150px)!important;font-weight:200!important;letter-spacing:-.05em;line-height:1;margin:0!important;font-variant-numeric:tabular-nums}
+.ry{display:flex;align-items:center;justify-content:center;gap:18px}.ry h2{font-size:min(13cqw,76px)!important;font-weight:200!important;letter-spacing:-.05em;line-height:1;margin:0!important;font-variant-numeric:tabular-nums}
 .ry button{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#ffffff10}.ry svg{width:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rdec{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.rdec button{min-width:58px;height:40px;border-radius:20px;background:#ffffff10;font-size:16px;font-weight:500;color:var(--dim)}.rdec button[aria-current=true]{background:#fff;color:#05080d}
-.rnow{text-align:center;display:grid;gap:4px;min-height:96px}.rnow span{color:var(--dim);font-size:16px}.rnow b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}#rrank{color:var(--warm)!important;font-weight:600;font-variant-numeric:tabular-nums}
+.rnow{text-align:center;display:grid;gap:4px;min-height:96px}.rnow span{color:var(--dim);font-size:16px}.rnow b{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.2}#rrank{color:var(--warm)!important;font-weight:600;font-variant-numeric:tabular-nums}
 .rmode{display:flex;justify-content:center;gap:0;background:#ffffff10;border-radius:22px;padding:4px;align-self:center}.rmode button{height:40px;padding:0 22px;border-radius:18px;font-size:16px;font-weight:500;color:var(--dim)}.rmode button[aria-pressed=true]{background:#ffffff26;color:#fff}
-#rnote{text-align:center;color:var(--dim)}#rimg{width:120px;height:120px;border-radius:50%;object-fit:cover;justify-self:center;margin-bottom:8px;box-shadow:0 10px 30px #0008;opacity:0;transition:opacity .6s}#rimg.on{opacity:1}#rfact{font-size:16px;line-height:1.45;color:#cfd8e2;max-width:560px;justify-self:center;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#rnote{text-align:center;color:var(--dim)}
+.otd{padding:6px 20px!important}.otdi{padding:16px 0;border-bottom:1px solid #ffffff14;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.otdi:last-child{border:0}.otdi b{font-size:30px;font-weight:300;letter-spacing:-.03em;color:var(--warm);font-variant-numeric:tabular-nums}.otdi small{color:var(--dim);font-size:14px}.otdi p{grid-column:1/-1;font-size:19px;line-height:1.4;margin-top:6px}
+.otdh{display:block;width:100%;text-align:left;margin-top:22px;padding:18px 20px;border-radius:22px;background:linear-gradient(120deg,#ffffff12,#ffffff06);transition:opacity .8s}.otdh small{color:var(--warm);font-weight:600;font-size:14px;letter-spacing:.02em}.otdh p{font-size:clamp(18px,3.2cqw,22px);line-height:1.4;margin-top:6px}.otdh.fade{opacity:0}#rimg{width:168px;height:168px;border-radius:50%;object-fit:cover;justify-self:center;margin-bottom:8px;box-shadow:0 10px 30px #0008;opacity:0;transition:opacity .6s}#rimg.on{opacity:1}#rfact{font-size:16px;line-height:1.45;color:#cfd8e2;max-width:560px;justify-self:center;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #art{width:min(100%,44cqh);aspect-ratio:1;margin:0 auto;border-radius:26px;overflow:hidden;flex:none;box-shadow:0 24px 50px #000a;transform:scale(.9);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .on #art{transform:none}#art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 62%}
 #music .bar{height:4px;background:#fff2;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s linear}
@@ -99,6 +101,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <h1 id="clock">12:00</h1><div id="date"></div>
 <button class="hw" data-go="today" id="hwx"></button>
 <div class="hs" id="hs"></div>
+<button class="otdh" id="otdh" data-go="today" hidden><small id="otdk"></small><p id="otdt"></p></button>
 <div class="up"><div id="gb"></div><div id="hn"></div><div id="upx"></div><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
 <div class="quiet"><button id="saver">Screen saver</button><button id="tri">Trivia</button><button id="spc">Special days</button></div>
 </section>
@@ -124,10 +127,10 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <div class="now" id="now"></div>
 <div class="trio" id="trio"></div>
 <h3>Hour by hour</h3><div class="card hr"><div class="hl"><span></span><span>Temp</span><span>Feels</span><span>UV</span></div><div class="hg" id="hg" tabindex="0" aria-label="Hourly forecast, scrolls sideways"></div></div>
+<h3 id="hd"></h3><div class="card otd" id="hist"></div>
 <h3>This week</h3><div class="card" id="wk" style="padding-block:14px"></div>
 <h3 id="th">Trivia</h3><div class="card" id="quiz"><p id="tq"></p><div id="ta"></div><p id="tf" role="status" hidden></p><div class="tn"><small id="ts"></small><button id="tx">Skip</button></div></div>
-<h3>Headlines</h3><div class="card" id="news"></div>
-<h3 id="hd"></h3><div class="card" id="hist"></div>
+
 <small id="wn"></small>
 </section>
 
@@ -361,8 +364,8 @@ function board(){const N=(S.notes||[]).at(-1);set('hn',N?`<button data-go="calen
 $('notes').onclick=e=>{const b=e.target.closest('button');if(b)post({remove:b.dataset.n})};
 $('note').value=get('draft','');$('note').oninput=()=>put('draft',$('note').value);
 $('nf').onsubmit=async e=>{e.preventDefault();const v=$('note').value.trim();if(v&&await post({text:v})){$('note').value='';put('draft','')}$('note').blur()};
-function reading(){set('news',(F('news')||[]).map(n=>`<div class="it">${esc(n.t)}<small>${esc(n.s)}</small></div>`).join('')||'<div class="it">No headlines yet</div>');
- const d=new Date();$('hd').textContent='On '+d.toLocaleDateString('en-US',{month:'long',day:'numeric'});set('hist',(F('history')?.items||[]).map(h=>`<div class="it yr" style="font-weight:400"><b>${h.y}</b><span>${esc(h.t)}</span></div>`).join('')||'<div class="it">Nothing yet</div>');
+function reading(){
+ const d=new Date();$('hd').textContent='On '+d.toLocaleDateString('en-US',{month:'long',day:'numeric'});const HI=F('history')?.items||[],ago=y=>d.getFullYear()-y;set('hist',HI.map(h=>`<div class="otdi"><b>${h.y}</b><small>${ago(h.y)==1?'Last year':ago(h.y)+' years ago'}</small><p>${esc(h.t)}</p></div>`).join('')||'<div class="it">Nothing yet</div>');otdHome();
  $('wn').textContent=(old('weather',2)&&F('weather')?'The weather has not updated in over two hours. ':'')+'Weather from Open-Meteo. History from Wikipedia. Trivia from The Trivia API.'}
 async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album()}catch{}weather();scores();cal();board();reading()}
 
@@ -454,5 +457,8 @@ async function rinfo(x){const img=$('rimg'),fa=$('rfact');img.classList.remove('
  if(rl[rord[rpos]]!==me)return;
  if(art){img.onload=()=>img.classList.add('on');img.src=art.thumbnail.source;img.hidden=false}else img.hidden=true;
  if(song){const S=(song.extract||'').split(/(?<=[a-z0-9)"”']{2}[.!?])\s+(?=[A-Z"“])/),pick=(S[0]||'')+(S[1]&&(S[0]+S[1]).length<230?' '+S[1]:'');fa.textContent=pick.trim();fa.hidden=!pick}}
+/* On this day, one at a time on Home */
+let oti=0;function otdHome(){const I=F('history')?.items||[],b=$('otdh');if(!I.length){b.hidden=true;return}const h=I[oti%I.length],y=new Date().getFullYear()-h.y;b.hidden=false;$('otdk').textContent=`On this day in ${h.y} · ${y==1?'last year':y+' years ago'}`;$('otdt').textContent=h.t}
+setInterval(()=>{const b=$('otdh');if(b.hidden)return;b.classList.add('fade');setTimeout(()=>{oti++;otdHome();b.classList.remove('fade')},800)},20000);
 }
 </script></body></html>
