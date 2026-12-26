@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 3, Dec 26 2026: fills iPad screens -->
+<!-- version 5, Dec 26 2026: night mode, temperature curve, game bar, quieter screen saver -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -60,11 +60,14 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 
 <style>
 #home{display:flex;flex-direction:column;padding-top:34px}
-#clock{font-size:min(29cqw,180px);font-weight:200;letter-spacing:-.065em;line-height:.95;margin-left:-.04em;font-variant-numeric:tabular-nums}
+#clock{font-size:min(22cqw,136px);font-weight:200;letter-spacing:-.065em;line-height:.95;margin-left:-.04em;font-variant-numeric:tabular-nums}
 #date{font-size:min(5.1cqw,30px);font-weight:500;margin-top:10px}#home .wx{display:block;min-height:0;font-size:min(5.1cqw,30px);color:#ffffffb8;text-align:left;width:max-content}
 #home .up{margin-top:auto;border-top:1px solid #ffffff24}.up button+button{border-top:1px solid #ffffff14}
 .hw{display:flex;align-items:center;gap:16px;text-align:left;margin-top:min(5cqh,60px);font-size:17px;line-height:1.35}.hw b{font-size:min(17cqw,96px);font-weight:200;letter-spacing:-.05em;line-height:1}.hw span{color:#dbe5ee}
-.hs{display:flex;justify-content:space-between;margin-top:18px}.hs div{text-align:center;font-size:18px;font-variant-numeric:tabular-nums}.hs small{display:block;font-size:13px;margin-bottom:2px}
+.hs{display:block;margin-top:14px}.hs svg{display:block;width:100%;height:auto;overflow:visible}.hs text{fill:#b4bfca;font-size:13px;font-family:inherit;font-variant-numeric:tabular-nums}.hs .k{fill:#fff;font-size:15px;font-weight:600}
+#gb .gbb{display:grid!important;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;min-height:84px!important;margin:0 0 10px;padding:12px 14px!important;border-radius:22px;border:0!important;background:linear-gradient(100deg,color-mix(in srgb,var(--a) 55%,#0000),#ffffff0d 50%,color-mix(in srgb,var(--b) 40%,#0000));text-align:center!important}
+#gb .gbb img{width:44px;height:44px;object-fit:contain}#gb .gbb b{display:block;font-size:19px;font-weight:600;color:#fff}#gb .gbb i{display:block;font-style:normal;font-size:14px;color:#dfe6ee;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gb .sc{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#hx{display:block;margin-top:4px;color:var(--dim)}.hero .lg{width:56px;height:56px;object-fit:contain;vertical-align:middle;margin:0 10px}.hs div{text-align:center;font-size:18px;font-variant-numeric:tabular-nums}.hs small{display:block;font-size:13px;margin-bottom:2px}
 .up button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;font-size:18px;font-weight:500;text-align:left}.up span{color:var(--dim);font-weight:400;white-space:nowrap}
 .up .tt{color:#fff;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.up button>span:last-child{flex:none}
 .quiet{display:flex;justify-content:space-between;padding:6px 6px 0}.quiet button{font-size:15px;font-weight:500;color:#fff;padding:0 8px}
@@ -73,7 +76,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <h1 id="clock">12:00</h1><div id="date"></div>
 <button class="hw" data-go="today" id="hwx"></button>
 <div class="hs" id="hs"></div>
-<div class="up"><div id="upx"></div><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
+<div class="up"><div id="gb"></div><div id="hn"></div><div id="upx"></div><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
 <div class="quiet"><button id="saver">Screen saver</button><button id="tri">Trivia</button><button id="spc">Special days</button></div>
 </section>
 
@@ -129,7 +132,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 </style>
 <section class="pg" id="scores" aria-label="Scores">
 <h2>Scores</h2>
-<div class="card hero"><small id="hk"></small><div class="vs" id="ha"></div><div id="cd"></div><small id="hw"></small></div>
+<div class="card hero"><small id="hk"></small><div class="vs" id="ha"></div><div id="cd"></div><small id="hw"></small><small id="hx"></small></div>
 <div id="teams"></div>
 
 </section>
@@ -148,6 +151,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <nav id="nav"></nav>
 
 <style>
+#night{position:fixed;inset:0;z-index:9999;background:#000;border:0;width:100%;cursor:pointer}
 #sleep{position:absolute;inset:0;width:100%;text-align:center;display:block;padding:0;cursor:pointer}
 #sc{display:block;position:absolute;inset:9% 0 auto;font-size:min(25cqw,150px);font-weight:200;letter-spacing:-.06em;line-height:1}
 #sleep p{position:absolute;inset:auto 24px 30px;font-size:15px;color:#ffffffc4;animation:bye 1s 5s forwards}@keyframes bye{to{opacity:0}}
@@ -166,6 +170,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 #cake .fl{animation:fl .5s infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes fl{to{transform:scale(.82,1.12) rotate(4deg)}}#cake.out .fl{display:none}
 #party .pbtn{z-index:3;margin-top:8px}#party input{width:120px;height:44px;border:0;text-align:center;font-size:16px}
 </style>
+<button id="night" hidden aria-label="Night mode, tap to wake"></button>
 <button id="sleep" hidden aria-label="Wake the display"><span id="vids"></span><span id="sc"></span><p id="sp"></p></button>
 <section id="days" hidden aria-label="Special days"><h2>Special days</h2><p>Each one takes over the wall on the day. Try them here.</p>
 <button data-day="xmas"><b>Christmas</b><span id="dx"></span></button><button data-day="ny"><b>New Year's Eve</b><span id="dn"></span></button><button id="bday"><b>Birthday</b><span>Cake, song and photos</span></button><button id="dc">Close</button></section>
@@ -180,6 +185,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 </main>
 <script>
 {
+const LG={Vikings:'football/nfl',Wild:'hockey/nhl',Timberwolves:'basketball/nba'},GX={};
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('wall-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('wall-'+k,JSON.stringify(v))}catch{}};
@@ -259,10 +265,10 @@ let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on')
 /* ---------- screen saver: filmed scenes ---------- */
 let VD=[['moon','Winter moon'],['snow','Falling snow'],['aurora','Northern lights'],['sunset','Lake sunset'],['stars','Stars over the lake'],['fire','Fireplace']];
 let idle,asleep=false,vi=+get('vi',0)%VD.length||0,vt,px=0;
-function poke(){clearTimeout(idle);idle=setTimeout(()=>{if($('party').hidden&&$('fest').hidden&&$('days').hidden&&!/INPUT/.test(document.activeElement.tagName))sleep()},60000)}
-function film(i,say){if(F('bing')&&!VD.some(v=>v[0]=='bing'))VD.push(['bing','Photo of the day']);vi=(i+VD.length)%VD.length;put('vi',vi);const old=[...$('vids').children],still1=VD[vi][0]=='bing',v=document.createElement(still1?'img':'video');if(still1){v.src='/bing.jpg?'+F('bing').id;v.alt='';VD[vi][1]=F('bing').title}else Object.assign(v,{muted:true,loop:true,playsInline:true,poster:`v/${VD[vi][0]}.jpg`,src:`v/${VD[vi][0]}.mp4`});v.setAttribute('muted','');$('vids').append(v);if(!still&&!still1)v.play().catch(()=>{});v.offsetWidth;v.className='on';setTimeout(()=>old.forEach(o=>{o.pause?.();o.remove()}),1900);if(say){$('sp').textContent=VD[vi][1];$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(vi+1),40000)}
+let lastPoke=Date.now();function poke(){lastPoke=Date.now();clearTimeout(idle);idle=setTimeout(()=>{if($('party').hidden&&$('fest').hidden&&$('days').hidden&&!/INPUT/.test(document.activeElement.tagName)){const h=new Date().getHours();if(h>=18||nightTime())sleep()}},900000)}
+function film(i,say){if(mine.length){const old=[...$('vids').children],q=mine[(Math.floor(Math.random()*mine.length))],v=document.createElement('img');v.src=q.u;v.alt='';v.className='ph';$('vids').append(v);v.offsetWidth;v.className='ph on';setTimeout(()=>old.forEach(o=>o.remove()),1900);if(say){$('sp').textContent=q.s||'Family photos';$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(0),12000);return}if(F('bing')&&!VD.some(v=>v[0]=='bing'))VD.push(['bing','Photo of the day']);vi=(i+VD.length)%VD.length;put('vi',vi);const old=[...$('vids').children],still1=VD[vi][0]=='bing',v=document.createElement(still1?'img':'video');if(still1){v.src='/bing.jpg?'+F('bing').id;v.alt='';VD[vi][1]=F('bing').title}else Object.assign(v,{muted:true,loop:true,playsInline:true,poster:`v/${VD[vi][0]}.jpg`,src:`v/${VD[vi][0]}.mp4`});v.setAttribute('muted','');$('vids').append(v);if(!still&&!still1)v.play().catch(()=>{});v.offsetWidth;v.className='on';setTimeout(()=>old.forEach(o=>{o.pause?.();o.remove()}),1900);if(say){$('sp').textContent=VD[vi][1];$('sp').style.animation='none';$('sp').offsetWidth;$('sp').style.animation=''}clearTimeout(vt);vt=setTimeout(()=>film(vi+1),40000)}
 function special(){const d=new Date(),k=(d.getMonth()+1)*100+d.getDate();return k==1225||k==1224&&d.getHours()>=15?'xmas':k==1231&&d.getHours()>=12?'ny':''}
-function sleep(){const m=special();if(m){fest(m,1);return}asleep=true;$('wall').classList.add('asleep');$('sleep').hidden=false;$('sp').textContent='Tap to wake. Swipe for another scene.';film(vi)}
+function sleep(){if(nightTime()){goNight();return}const m=special();if(m){fest(m,1);return}asleep=true;$('wall').classList.add('asleep');$('sleep').hidden=false;$('sp').textContent='Tap to wake. Swipe for another scene.';film(vi)}
 $('sleep').addEventListener('pointerdown',e=>px=e.clientX);
 $('sleep').addEventListener('click',e=>{const d=e.detail?e.clientX-px:0;if(Math.abs(d)>40){film(vi+(d<0?1:-1),1);return}asleep=false;clearTimeout(vt);$('wall').classList.remove('asleep');$('sleep').hidden=true;$('vids').innerHTML='';go('home',1);const h=new Date().getHours();toast(h<4||h>=17?'Good evening':h<12?'Good morning':'Good afternoon');poke()});
 $('sleep').style.touchAction='none';$('saver').onclick=sleep;
@@ -305,7 +311,7 @@ function weather(){const w=F('weather');if(!w){set('hwx','<b>--</b><span>Weather
  set('hwx',`<b>${w.now.t}°</b><span>Feels like ${w.now.f}°<br>${pk.u&&left?`UV peaks at ${pk.u}, ${UV(pk.u)}`:pk.u?'UV is done for today':'UV stays at 0 today'}</span>`);
  set('now',`<b>${w.now.t}°</b><div>${SKY(w.now.c)}<small>High ${D0.hi}°, low ${D0.lo}°</small></div>`);
  set('trio',`<div><small>Feels like</small><b>${w.now.f}°</b></div><div><small>UV peak${pk.u?', '+hr(pk.d):''}</small><b>${pk.u} <em>${UV(pk.u)}</em></b></div><div><small>Gusts</small><b>${w.now.g} <em>mph</em></b></div>`);
- set('hs',rest.filter((h,i)=>i&&i%3==0).slice(0,5).map(h=>`<div><small>${hr(h.d)}</small>${h.t}°</div>`).join(''));
+ set('hs',curve(rest.slice(0,19),w.now.t,hr));
  set('hg',rest.slice(0,24).map((h,i)=>`<div><small>${i?hr(h.d):'Now'}</small><b>${i?h.t:w.now.t}°</b><span>${i?h.f:w.now.f}°</span><em class="${h.u?'u':''}">${h.u}</em></div>`).join(''));
  const ds=w.days.filter(d=>new Date(d.d+'T23:59')>n),a=Math.min(...ds.map(d=>d.lo)),b=Math.max(...ds.map(d=>d.hi))-a||1;
  set('wk',ds.map(d=>{const L=(d.lo-a)/b,R=(d.hi-a)/b,W=R-L||.01,x=new Date(d.d+'T12:00');return`<div class="day"><span>${same(x,n)?'Today':x.toLocaleDateString('en-US',{weekday:'short'})}</span><em>${d.snow>=.1?'Snow':d.p>=40&&d.c>=51?'Rain':''}</em><u>${d.lo}°</u><s><i style="left:${L*100}%;right:${100-R*100}%;--w:${100/W}% 100%;--p:${L/(1-W||1)*100}% 0"></i></s><span>${d.hi}°</span></div>`}).join(''))}
@@ -323,12 +329,12 @@ let di=0;const DD=()=>{const n=new Date();return[...Array(7)].map((_,i)=>new Dat
 function cal(){const D=DD();$('month').textContent=D[di].toLocaleDateString('en-US',{month:'long'});set('week',D.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==di}">${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><i class="${items(d).length?'':'no'}"></i></button>`).join(''));
  set('evs',items(D[di]).map(e=>`<div class="ev"><time>${e.all?'All day':hm(e.at)}</time><div>${esc(e.t)}${e.s?`<small>${esc(e.s)}</small>`:''}</div></div>`).join('')||'<div class="ev"><time></time><div>Nothing planned</div></div>');
  $('cnote').textContent=!S.hasCalendar?'No calendar connected yet.':old('calendar',1)?'The calendar has not updated in over an hour.':'';
- const n=new Date(),up=DD().slice(0,2).flatMap((d,i)=>items(d).filter(e=>!e.game&&(e.all||e.end>n)).map(e=>({...e,i}))).slice(0,2),p=pickGame();
- const rows=up.map(e=>({go:'calendar',at:e.all?+DD()[e.i]:+e.at,t:e.t,r:(e.i?'Tomorrow':'')+(e.all?e.i?'':'Today':(e.i?' ':'')+hm(e.at))}));if(p)rows.push({go:'scores',at:Date.parse(p.g.at),t:p.t.name+' '+(p.g.home?'vs ':'at ')+p.g.opp,r:p.g.state=='in'?dash(p.g):(day(new Date(p.g.at))+' ').replace('Today ','')+hm(new Date(p.g.at))});
+ const n=new Date(),up=DD().slice(0,2).flatMap((d,i)=>items(d).filter(e=>!e.game&&(e.all||e.end>n)).map(e=>({...e,i}))).slice(0,4),p=pickGame();
+ const rows=up.map(e=>({go:'calendar',at:e.all?+DD()[e.i]:+e.at,t:e.t,r:(e.i?'Tomorrow':'')+(e.all?e.i?'':'Today':(e.i?' ':'')+hm(e.at))}));if(p&&!soonG().some(x=>x.t===p.t))rows.push({go:'scores',at:Date.parse(p.g.at),t:p.t.name+' '+(p.g.home?'vs ':'at ')+p.g.opp,r:p.g.state=='in'?dash(p.g):(day(new Date(p.g.at))+' ').replace('Today ','')+hm(new Date(p.g.at))});
  set('upx',rows.sort((a,b)=>a.at-b.at).map(x=>`<button data-go="${x.go}"><span class="tt">${esc(x.t)}</span><span>${esc(x.r)}</span></button>`).join(''))}
 $('week').onclick=e=>{const b=e.target.closest('button');if(b){di=+b.dataset.d;cal()}};
 const post=o=>fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(n=>{S.notes=n;board();return 1}).catch(()=>toast("Couldn't save that note"));
-function board(){set('notes',(S.notes||[]).map(n=>`<p><span>${esc(n.text)}</span><button data-n="${esc(n.id)}" aria-label="Clear ${esc(n.text)}">Clear</button></p>`).join('')||'<p style="padding:10px 0;color:var(--dim);font-weight:400">Nothing posted</p>')}
+function board(){const N=(S.notes||[]).at(-1);set('hn',N?`<button data-go="calendar"><span class="tt">${esc(N.text)}</span><span>Note</span></button>`:'');set('notes',(S.notes||[]).map(n=>`<p><span>${esc(n.text)}</span><button data-n="${esc(n.id)}" aria-label="Clear ${esc(n.text)}">Clear</button></p>`).join('')||'<p style="padding:10px 0;color:var(--dim);font-weight:400">Nothing posted</p>')}
 $('notes').onclick=e=>{const b=e.target.closest('button');if(b)post({remove:b.dataset.n})};
 $('note').value=get('draft','');$('note').oninput=()=>put('draft',$('note').value);
 $('nf').onsubmit=async e=>{e.preventDefault();const v=$('note').value.trim();if(v&&await post({text:v})){$('note').value='';put('draft','')}$('note').blur()};
@@ -375,5 +381,27 @@ clock();setInterval(clock,1000);dayText();setInterval(()=>{if(!$('fest').hidden)
 go('home',1);mark('home');glide();
 const ro=new ResizeObserver(()=>{if(!$('fest').hidden)fsize();glide();go(cur,1);if(!$('party').hidden)fxsize()});ro.observe($('wall'));
 if(!still)requestAnimationFrame(loop);poke();
+/* ---------- night mode: black 11:30 PM to 5 AM, tap to wake ---------- */
+function nightTime(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),k=(d.getMonth()+1)*100+d.getDate();if(k==1231||k==101&&m<60)return false;return m>=1410||m<300}
+function goNight(){if(asleep){asleep=false;clearTimeout(vt);$('wall').classList.remove('asleep');$('sleep').hidden=true;$('vids').innerHTML=''}$('night').hidden=false}
+$('night').addEventListener('click',()=>{$('night').hidden=true;poke()});
+setInterval(()=>{const n=nightTime();if(n&&$('night').hidden&&Date.now()-lastPoke>900000&&$('party').hidden&&!/INPUT/.test(document.activeElement.tagName))goNight();else if(!n&&!$('night').hidden){$('night').hidden=true;go('home',1);poke()}},10000);
+/* ---------- temperature curve for the next 18 hours ---------- */
+function curve(L,nowT,hr){if(L.length<4)return'';const P=L.map((h,i)=>({d:h.d,t:i?h.t:nowT})),W=600,H=96,top=26,bot=70,lo=Math.min(...P.map(p=>p.t)),hi=Math.max(...P.map(p=>p.t)),sp=hi-lo||1,X=i=>8+i*(W-16)/(P.length-1),Y=t=>bot-(t-lo)/sp*(bot-top);
+ const pt=P.map((p,i)=>[X(i),Y(p.t)]);let d=`M${pt[0][0]},${pt[0][1]}`;for(let i=0;i<pt.length-1;i++){const a=pt[i-1]||pt[i],b=pt[i],c=pt[i+1],e=pt[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}
+ const iH=P.findIndex(p=>p.t==hi),iL=P.findIndex(p=>p.t==lo),lab=(i,up)=>{const x=Math.max(30,Math.min(W-30,X(i)));return`<circle cx="${X(i)}" cy="${Y(P[i].t)}" r="4.5" fill="${up?'#ffc46b':'#8cc8ff'}"/><text class="k" x="${x}" y="${Y(P[i].t)+(up?-10:22)}" text-anchor="middle">${P[i].t}°<tspan dx="5" style="font-weight:400;font-size:13px;fill:#b4bfca">${i?hr(P[i].d):'now'}</tspan></text>`};
+ const ticks=P.map((p,i)=>i&&i%3==0&&i<P.length-1?`<text x="${X(i)}" y="${H}" text-anchor="middle">${hr(p.d).replace(' ','\u2009')}</text>`:'').join('');
+ return`<svg viewBox="0 -4 ${W} ${H+6}" role="img" aria-label="Temperature for the next 18 hours, high ${hi} at ${hr(P[iH].d)}, low ${lo} at ${hr(P[iL].d)}"><defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#8cc8ff"/></linearGradient><linearGradient id="tf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8cc8ff" stop-opacity=".18"/><stop offset="1" stop-color="#8cc8ff" stop-opacity="0"/></linearGradient></defs><path d="${d}L${X(P.length-1)},${bot+8}L${X(0)},${bot+8}Z" fill="url(#tf)"/><path d="${d}" fill="none" stroke="url(#tg)" stroke-width="3" stroke-linecap="round"/><circle cx="${X(0)}" cy="${Y(P[0].t)}" r="4" fill="#fff"/>${lab(iH,1)}${iL!=iH?lab(iL,0):''}${ticks}</svg>`}
+
+/* ---------- game bar: logos, channel and odds straight from ESPN ---------- */
+
+async function gx(t,g){const k=g.id,c=GX[k];if(c&&Date.now()-c.at<(g.state=='in'?45e3:6e5))return c;try{const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${LG[t.name]}/summary?event=${k}`);const j=await r.json(),C=j.header.competitions[0],me=C.competitors.find(x=>x.team.abbreviation=='MIN')||C.competitors[0],op=C.competitors.find(x=>x!==me),lo=x=>(x.team.logos||[])[0]?.href||x.team.logo||'',pc=(j.pickcenter||[])[0],b=(C.broadcasts||[]).map(x=>x.media?.shortName).filter(Boolean)[0]||'';
+ GX[k]={at:Date.now(),a:lo(me),b:lo(op),ca:'#'+(me.team.color||'444'),cb:'#'+(op.team.color||'444'),ab:op.team.abbreviation,tv:b,odds:pc?[pc.details,pc.overUnder?'O/U '+pc.overUnder:''].filter(Boolean).join(', '):'',ms:me.score,os:op.score,st:C.status?.type?.shortDetail||''};return GX[k]}catch{return c||null}}
+const soonG=()=>(F('scores')||[]).map(t=>({t,g:cur1(t)})).filter(x=>x.g&&LG[x.t.name]&&(x.g.state=='in'||Date.parse(x.g.at)-Date.now()<30*36e5)).sort((a,b)=>(b.g.state=='in')-(a.g.state=='in')||Date.parse(a.g.at)-Date.parse(b.g.at)).slice(0,2);
+async function gbar(){const L=soonG(),out=[];let hx='';for(const p of L){const g=p.g,at=new Date(g.at),x=await gx(p.t,g);if(!x)continue;const live=g.state=='in',when=live?x.st:(day(at)+' at ').replace('Today at ',at.getHours()>=17?'Tonight ':'Today ')+hm(at),info=[when,x.tv,live?'':x.odds].filter(Boolean);
+ if(p===pickGame()?.t||pickGame()?.t===p.t)hx=[x.tv,live?'':x.odds].filter(Boolean).join(' · ');
+ out.push(`<button data-go="scores" class="gbb" style="--a:${esc(x.ca)};--b:${esc(x.cb)}" aria-label="${esc(p.t.name+' '+(g.home?'vs':'at')+' '+g.opp+', '+info.join(', '))}"><img src="${esc(x.a)}" alt=""><div><b>${live?`<span class="sc">${esc(x.ms)} – ${esc(x.os)}</span>`:`${esc(p.t.name)} ${g.home?'vs':'at'} ${esc(g.opp)}`}</b><i>${info.map(esc).join(' · ')}</i></div><img src="${esc(x.b)}" alt=""></button>`)}
+ set('gb',out.join(''));const h=$('hx');if(h)h.textContent=hx}
+setInterval(gbar,30000);setTimeout(gbar,1500);
 }
 </script></body></html>
