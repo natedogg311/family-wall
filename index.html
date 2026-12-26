@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 6, Dec 26 2026: Billboard Hot 100 radio on the Music screen -->
+<!-- version 7, Dec 26 2026: Billboard radio, birthday ages -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -346,7 +346,7 @@ function scores(){const s=F('scores');if(!s){set('teams','<p class="it">Scores a
  set('teams',s.map(t=>{const g=cur1(t),l=t.last;return`<div class="card team" style="--c:${esc(t.color)}"><h4><span><i></i>${esc(t.name)} <small style="font-weight:400">${esc(t.record)}</small></span><span class="form" aria-label="Last five games">${[...t.form].map(x=>x=='W'?x:`<u>${x}</u>`).join('')}</span></h4>${l?`<div class="last"><span>${l.won?'Beat':l.tie?'Tied':'Lost to'} ${esc(l.opp)}</span><b>${dash(l)}</b></div>`:''}<small>${g?g.state=='in'?`Live ${vs(g)}, ${esc(g.detail)}`:`Next ${vs(g)}, ${day(new Date(g.at))} ${hm(new Date(g.at))}`:'No games scheduled'}</small></div>`}).join(''))}
 function items(d){const ev=(F('calendar')||[]).filter(e=>{const a=new Date(e.at),b=new Date(e.end),z=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=new Date(z);y.setDate(y.getDate()+1);return a<y&&(b>z||+a==+b&&a>=z)}).map(e=>({at:new Date(e.at),end:new Date(e.end),all:e.allDay||new Date(e.at)<new Date(d.getFullYear(),d.getMonth(),d.getDate()),t:e.title,s:e.where||e.cal}));
  const gm=(F('scores')||[]).flatMap(t=>t.games.filter(g=>same(new Date(g.at),d)).map(g=>({at:new Date(g.at),end:new Date(+new Date(g.at)+3*36e5),t:`${t.name} ${g.home?'vs':'at'} ${g.opp}`,s:'Game',game:1})));
- const bd=(S.birthdays||[]).filter(b=>b.date.slice(-5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')).map(b=>({at:d,end:d,all:1,t:b.name+"'s birthday",s:''}));
+ const bd=(S.birthdays||[]).filter(b=>b.date.slice(-5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')).map(b=>({at:d,end:d,all:1,t:b.date.length>5?`${b.name} turns ${d.getFullYear()-+b.date.slice(0,4)}`:b.name+"'s birthday",s:'Birthday'}));
  return[...bd,...ev,...gm].sort((a,b)=>(b.all||0)-(a.all||0)||a.at-b.at)}
 let di=0;const DD=()=>{const n=new Date();return[...Array(7)].map((_,i)=>new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))};
 function cal(){const D=DD();$('month').textContent=D[di].toLocaleDateString('en-US',{month:'long'});set('week',D.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==di}">${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><i class="${items(d).length?'':'no'}"></i></button>`).join(''));
