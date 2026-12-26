@@ -105,6 +105,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 .thermo{display:flex;justify-content:space-between;margin-top:16px;padding:12px 18px;border-radius:18px;background:#ffffff0d}.thermo div{text-align:center}.thermo b{display:block;font-size:24px;font-weight:300;font-variant-numeric:tabular-nums}.thermo small{font-size:13px;color:var(--dim)}.thermo .heat b{color:#ffb36b}.thermo .cool b{color:#8fc7ff}
 html.phone body{display:block!important;height:auto!important;overflow:auto!important}html.phone body>*:not(#phone){display:none!important}#phone{padding:calc(env(safe-area-inset-top) + 24px) 20px 40px;max-width:560px;margin:0 auto}#phone h2{font-size:34px;font-weight:600}#phone .pn{color:var(--dim);margin:6px 0 18px;font-size:15px}
 /* Home as cards */
+.groc ul{list-style:none;padding:0;margin:4px 0 0}.groc li{font-size:17px;font-weight:500;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.groc li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffcf8f;margin-right:10px;vertical-align:middle}.groc em{font-style:normal;font-size:14px;color:var(--dim)}
 #home{padding-top:26px}
 .htop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 #clock{font-size:min(14cqw,84px)!important}#date{font-size:min(4.2cqw,24px)!important;margin-top:6px!important}
@@ -133,6 +134,7 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 <div id="gb"></div>
 <button class="otdh hc" id="otdh" data-go="today" hidden><small id="otdk"></small><p id="otdt"></p></button>
 <div class="thermo hc" id="thermo" hidden></div>
+<div class="hc groc" id="groc" hidden></div>
 </div>
 <div class="hub" id="hub" hidden></div>
 <div class="up"><button data-go="music" id="np" hidden><b id="npT" style="font-weight:500"></b><span id="npS"></span></button></div>
@@ -394,6 +396,7 @@ function cal(){const D=DD();$('month').textContent=D[di].toLocaleDateString('en-
  set('upx',rows.sort((a,b)=>a.at-b.at).map(x=>`<button data-go="${x.go}"><span class="tt">${esc(x.t)}</span><span>${esc(x.r)}</span></button>`).join(''))}
 $('week').onclick=e=>{const b=e.target.closest('button');if(b){di=+b.dataset.d;cal()}};
 const post=o=>fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(n=>{S.notes=n;board();return 1}).catch(()=>toast("Couldn't save that note"));
+function groc(){const G=S.groceries||[],el=$('groc');if(!G.length){el.hidden=true;return}el.innerHTML=`<small>Grocery list · ${G.length}</small><ul>${G.slice(0,6).map(g=>`<li>${esc(g.item)}</li>`).join('')}</ul>${G.length>6?`<em>+${G.length-6} more</em>`:''}`;el.hidden=false}
 function board(){const N=(S.notes||[]).at(-1);set('hn',N?'<small>Family notes</small>'+(S.notes||[]).slice(-4).reverse().map(n=>`<p>${esc(n.text)}${n.who?`<span style="font-size:15px;font-weight:400;color:#ffcf8fcc"> · ${esc(n.who)}</span>`:''}</p>`).join(''):'');set('notes',(S.notes||[]).map(n=>`<p><span>${esc(n.text)}</span><button data-n="${esc(n.id)}" aria-label="Clear ${esc(n.text)}">Clear</button></p>`).join('')||'<p style="padding:10px 0;color:var(--dim);font-weight:400">Nothing posted</p>')}
 $('notes').onclick=e=>{const b=e.target.closest('button');if(b)post({remove:b.dataset.n})};
 $('note').value=get('draft','');$('note').oninput=()=>put('draft',$('note').value);
@@ -401,7 +404,7 @@ $('nf').onsubmit=async e=>{e.preventDefault();const v=$('note').value.trim();if(
 function reading(){
  const d=new Date();$('hd').textContent='On '+d.toLocaleDateString('en-US',{month:'long',day:'numeric'});const HI=F('history')?.items||[],ago=y=>d.getFullYear()-y;set('hist',HI.map(h=>`<div class="otdi"><b>${h.y}</b><small>${ago(h.y)==1?'Last year':ago(h.y)+' years ago'}</small><p>${esc(h.t)}</p></div>`).join('')||'<div class="it">Nothing yet</div>');otdHome();
  $('wn').textContent=(old('weather',2)&&F('weather')?'The weather has not updated in over two hours. ':'')+'Weather from Open-Meteo. History from Wikipedia. Trivia from The Trivia API.'}
-async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album();bornCard();hubUI();{const u=S.assistant||'',k=$('askc');k.hidden=!/^https:\/\/claude\.ai\//.test(u);if(!k.hidden)k.href=u}}catch{}weather();scores();cal();board();reading()}
+async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album();bornCard();hubUI();groc();{const u=S.assistant||'',k=$('askc');k.hidden=!/^https:\/\/claude\.ai\//.test(u);if(!k.hidden)k.href=u}}catch{}weather();scores();cal();board();reading()}
 
 /* ---------- trivia: first choice is right, shuffled on screen ---------- */
 const MNQ=[["Which team beat the Vikings in their first Super Bowl, in January 1970?", ["Chiefs", "Dolphins", "Steelers", "Raiders"], "Kansas City won Super Bowl IV, 23 to 7."], ["Super Bowl LII was played in Minneapolis. Who won?", ["Eagles", "Patriots", "Falcons", "Seahawks"], "Philadelphia beat New England 41 to 33 in February 2018."], ["The Twins won the World Series in 1987 and what other year?", ["1991", "1984", "1995", "2002"], "They beat the Braves in seven games."], ["On the shortest day of the year, about how much daylight does Minneapolis get?", ["Just under 9 hours", "Just under 7 hours", "About 10 hours", "About 11 hours"], "In late June it gets more than 15 and a half."]];let TQ=MNQ,tday='';
