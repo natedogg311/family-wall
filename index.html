@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 19, Dec 26 2026: Ask Claude button (shown once a chat link is set) -->
+<!-- version 20, Dec 26 2026: worship start hint for iPad -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <section class="pg" id="music" aria-label="Music">
 <div class="radio" id="radio">
 <div class="rsrc" role="group" aria-label="Music source"><button id="srcB" aria-pressed="true">Billboard Hot 100</button><button id="srcW" aria-pressed="false">Worship</button></div>
-<div class="wy" id="wy" hidden><div id="ytp"></div></div>
+<div class="wy" id="wy" hidden><div id="ytp"></div></div><p id="wtip" hidden style="text-align:center;color:var(--warm);font-weight:600">Tap the video once to start. After that, the buttons below work.</p>
 <div class="ry"><button id="ryP" aria-label="Earlier year"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="ryr">1984</h2><button id="ryN" aria-label="Later year"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="rdec" id="rdec"></div>
 <div class="rnow"><img id="rimg" alt="" hidden><span id="rrank">Press play</span><b id="rt">Pick a year</b><span id="ra"></span><p id="rfact" hidden></p></div>
@@ -450,11 +450,11 @@ function say(t){return new Promise(res=>{if(!('speechSynthesis' in window)||!t)r
 async function djIntro(x){const S=djS();if(!S||!djOn)return;const lines=[];if(!djOpen&&rmode=='count'){lines.push(S.open);djOpen=1}if(rmode=='count'&&S.breaks[x.r])lines.push(S.breaks[x.r]);const who=x.a.replace(/\(.*?\)/g,'').trim(),what=x.t.replace(/\(.*?\)/g,'').trim();lines.push(rmode=='count'&&x.r==1?`And here it is. The number one song of ${ry<2000?'nineteen '+['','','','','','fifty','sixty','seventy','eighty','ninety'][Math.floor(ry%100/10)]+(ry%10?'-'+['','one','two','three','four','five','six','seven','eight','nine'][ry%10]:''):ry}. ${who}, with ${what}.`:`${rmode=='count'?'At number':'Number'} ${x.r}${rmode=='count'?'':' for the year'}, ${who}, with ${what}.`);if(S.bits[x.r])lines.push(S.bits[x.r]);$('rnote').textContent='DJ break';await say(lines.join(' '));$('rnote').textContent=`${rl.length} songs from ${ry}.`}
 $('rdj').onclick=()=>{djOn=!djOn;put('dj',djOn);$('rdj').setAttribute('aria-pressed',djOn);if(!djOn)speechSynthesis?.cancel()};
 /* Worship: a list of YouTube songs from the wall's settings, played with YouTube's own player */
-let src='b',yt=null,ytReady=false,wOn=false,wList=[];
+let src='b',yt=null,ytReady=false,wOn=false,wList=[],wStarted=0;
 function wLoadApi(){if(window.YT||document.getElementById('ytapi'))return;const t=document.createElement('script');t.id='ytapi';t.src='https://www.youtube.com/iframe_api';document.head.append(t)}
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ytReady=true;yt.cuePlaylist({playlist:wList});setTimeout(()=>yt.setShuffle(true),500)},onStateChange:e=>{wOn=e.data==1;wInfo()},onError:()=>setTimeout(()=>yt.nextVideo(),800)}})};
-function wInfo(){if(src!='w')return;const d=ytReady&&yt.getVideoData?yt.getVideoData():{},t=(d.title||'Worship').replace(/\s*[\(\[].*?[\)\]]/g,''),parts=t.split(/\s+[-|]\s+|\s+\/\/\s+/);$('rt').textContent=parts.length>1&&/worship|kingdom|maverick|elevation|charity|red rocks|crowder|lauren|kari|shawn|leeland|upperroom|passion|downhere|kristene|seu|mcclures|bethel/i.test(parts[0])?parts[1]:parts[0];$('ra').textContent=d.author||'';$('rfact').hidden=true;$('rplayI').setAttribute('d',wOn?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');if(wOn){$('np').hidden=false;$('npT').textContent=$('rt').textContent;$('npS').textContent='Worship'}}
-function setSrc(m){if(m==src)return;src=m;$('srcB').setAttribute('aria-pressed',m=='b');$('srcW').setAttribute('aria-pressed',m=='w');$('music').classList.toggle('w',m=='w');$('wy').hidden=m!='w';
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ytReady=true;yt.cuePlaylist({playlist:wList});setTimeout(()=>yt.setShuffle(true),500)},onStateChange:e=>{wOn=e.data==1;if(wOn)wStarted=1;wInfo()},onError:()=>setTimeout(()=>yt.nextVideo(),800)}})};
+function wInfo(){if(src!='w')return;const d=ytReady&&yt.getVideoData?yt.getVideoData():{},t=(d.title||'Worship').replace(/\s*[\(\[].*?[\)\]]/g,''),parts=t.split(/\s+[-|]\s+|\s+\/\/\s+/);$('rt').textContent=parts.length>1&&/worship|kingdom|maverick|elevation|charity|red rocks|crowder|lauren|kari|shawn|leeland|upperroom|passion|downhere|kristene|seu|mcclures|bethel/i.test(parts[0])?parts[1]:parts[0];$('ra').textContent=d.author||'';$('wtip').hidden=!!wStarted;$('rplayI').setAttribute('d',wOn?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');if(wOn){$('np').hidden=false;$('npT').textContent=$('rt').textContent;$('npS').textContent='Worship'}}
+function setSrc(m){if(m==src)return;src=m;$('srcB').setAttribute('aria-pressed',m=='b');$('srcW').setAttribute('aria-pressed',m=='w');$('music').classList.toggle('w',m=='w');$('wy').hidden=m!='w';$('wtip').hidden=m!='w'||!!wStarted;
  if(m=='w'){if(ron){au.pause();try{speechSynthesis.cancel()}catch{}ron=false}wList=(S.worship||[]).slice();if(!wList.length){$('rt').textContent='No worship songs yet';$('ra').textContent='';return}wLoadApi();if(ytReady)yt.cuePlaylist({playlist:wList});$('rt').textContent='Worship';$('ra').textContent=wList.length+' worship favorites'}else{if(ytReady)yt.pauseVideo();rnowT.last=null;rnowT()}}
 $('srcB').onclick=()=>setSrc('b');$('srcW').onclick=()=>setSrc('w');
 
