@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family wall</title>
-<!-- version 9, Dec 26 2026: livelier temperature curve -->
+<!-- version 10, Dec 26 2026: family photos from the whole photo share, dated captions -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -63,8 +63,8 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <button id="rplay" aria-label="Play"><svg viewBox="0 0 24 24"><path id="rplayI" d="M7 4l13 8-13 8z"/></svg></button>
 <button id="rnext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M12 5v14l9.500-7zM2 5v14l9.500-7z"/></svg></button></div>
 <div class="rmode" role="group" aria-label="Order"><button id="rshuf" aria-pressed="true">Shuffle</button><button id="rcount" aria-pressed="false">Countdown</button></div>
-<label><input type="range" id="rvol" min="0" max="100" value="70" aria-label="Volume"></label>
-<small id="rnote">From your Billboard folder on Skynet.</small>
+<label hidden><input type="range" id="rvol" min="0" max="100" value="100" aria-label="Volume"></label>
+<small id="rnote">From your Billboard folder on Skynet.</small><small style="text-align:center;color:var(--dim)">Volume: "Alexa, volume 5"</small>
 </div>
 <div hidden>
 <div id="art"></div>
@@ -377,8 +377,8 @@ $('tri').onclick=()=>{$('today').scrollTop=$('th').offsetTop-20;go('today')};
 
 /* ---------- photos: kept only in this browser ---------- */
 const demo=[['Winter moon','moon'],['Northern lights','aurora'],['Last light on the lake','sunset'],['First snow','snow'],['Stars over the water','stars']].map(([c,n])=>({u:`v/${n}.jpg`,c,s:'Sample picture until photos are added to the NAS.'}));
-let mine=[],psig='';
-function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);if(g==psig)return;psig=g;mine=p.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(([,x])=>({u:'/photos/'+x.f.split('/').map(encodeURIComponent).join('/'),c:'',s:x.f.includes('/')?x.f.split('/').at(-2):''}));photo(0)}
+let mine=[],psig='';const pcap=f=>{const d=f.split('/');if(d.length<2)return'';const n=d[0],m=n.match(/^(\d{4})-(\d{2})-(\d{2})/);if(n=='Wall')return'';if(m)return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});return n};
+function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);if(g==psig)return;psig=g;mine=p.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(([,x])=>({u:'/photos/'+x.f.split('/').map(encodeURIComponent).join('/'),c:'',s:pcap(x.f)}));photo(0)}
 let dead,pi=0;const list=()=>mine.length?mine:demo;
 function show(box,i){const L=list(),im=new Image();im.alt=L[i].c;im.src=L[i].u;const el=$(box);el.append(im);im.offsetWidth;im.className='on';setTimeout(()=>{while(el.children.length>1&&el.firstChild!=im)el.firstChild.remove()},1300)}
 function photo(n){const L=list();pi=(n+L.length)%L.length;show('frames',pi);$('pcap').textContent=L[pi].c;$('psub').textContent=L[pi].s;0}
