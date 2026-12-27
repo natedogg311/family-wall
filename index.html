@@ -101,6 +101,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 #photos{padding:0;position:relative;overflow:hidden;background:#05080d}
 #photos .fr{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}#photos .fr.on{opacity:1}.fr img{position:absolute;inset:0;width:100%;height:100%}.fr .bg{object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}.fr .fg{object-fit:contain;transform:scale(1.03);transition:transform 8s linear}.fr.on .fg{transform:none}
 #photos .cap{position:absolute;inset:auto 0 0;padding:90px 24px 100px;background:linear-gradient(transparent,#000c)}
+#photos .fr .fg{object-position:50% 28%}#photos .cap{padding:60px 24px 96px;background:linear-gradient(transparent,#0009 55%)}#psub:empty{display:none}
 #photos .cap b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
 .file{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #fff}
 .pbtn{display:flex;gap:8px;margin-top:14px}.pbtn>*{background:#ffffff26;border-radius:22px;padding:0 17px;font-size:15px;font-weight:500}
@@ -530,7 +531,7 @@ function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);i
 let dead,pi=0;const list=()=>mine.length?mine:demo;
 function frame(u,alt){const f=document.createElement('div'),bg=new Image(),im=new Image();f.className='fr';bg.className='bg';bg.alt='';bg.src=u;im.className='fg';im.alt=alt||'';im.src=u;f.append(bg,im);return f}
 function show(box,i){const L=list(),im=frame(L[i].u,L[i].c);const el=$(box);el.append(im);im.offsetWidth;im.className='fr on';setTimeout(()=>{while(el.children.length>1&&el.firstChild!=im)el.firstChild.remove()},1300)}
-function photo(n){const L=list();pi=(n+L.length)%L.length;show('frames',pi);$('pcap').textContent=L[pi].c;$('psub').textContent=L[pi].s;0}
+function photo(n){const L=list();pi=(n+L.length)%L.length;show('frames',pi);$('pcap').textContent=L[pi].c;$('psub').textContent='';0}
 $('pn').onclick=()=>photo(pi+1);$('pp').onclick=()=>photo(pi-1);
 setInterval(()=>{if(!$('party').hidden){pi=(pi+1)%list().length;show('pfr',pi)}else if(cur=='photos'&&!asleep)photo(pi+1)},5000);
 
