@@ -38,7 +38,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main class="wall" id="wall">
-<div class="bgs" id="bgs"><i style="--a:#33296b;--b:#0f3a5c;--x1:15%;--x2:100%"></i><i style="--a:#0d4a5a;--b:#1c2a6b;--x1:100%;--x2:0%"></i><i style="--a:#173f7c;--b:#0e5358;--x1:0%;--x2:100%"></i><i style="--a:#1d4d33;--b:#13305e;--x1:0%;--x2:100%"></i><i style="--a:#0c5149;--b:#1a2f66;--x1:100%;--x2:10%"></i><i style="--a:#2a2c74;--b:#0c4658;--x1:0%;--x2:100%"></i><i style="--a:#05080e;--b:#05080e;--x1:0%;--x2:0%"></i></div>
+<div class="bgs" id="bgs"><i style="--a:#33296b;--b:#0f3a5c;--x1:15%;--x2:100%"></i><i style="--a:#0d4a5a;--b:#1c2a6b;--x1:100%;--x2:0%"></i><i style="--a:#173f7c;--b:#0e5358;--x1:0%;--x2:100%"></i><i style="--a:#1d4d33;--b:#13305e;--x1:0%;--x2:100%"></i><i style="--a:#0c5149;--b:#1a2f66;--x1:100%;--x2:10%"></i><i style="--a:#2a2c74;--b:#0c4658;--x1:0%;--x2:100%"></i><i style="--a:#4a1d5e;--b:#0f3a5c;--x1:100%;--x2:0%"></i><i style="--a:#05080e;--b:#05080e;--x1:0%;--x2:0%"></i></div>
 <div id="thm" aria-hidden="true"></div><canvas id="wxfx" aria-hidden="true"></canvas>
 <div class="pager" id="pager" tabindex="-1">
 
@@ -244,6 +244,31 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 </section>
 
 <style>
+#games .wd{background:#ffffff12;border-radius:24px;padding:18px 20px;margin-bottom:12px}
+.wd small{display:block;color:var(--warm);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+.wdr{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px;margin:8px 0;font-size:17px}.wdr b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.wdr s{display:block;height:12px;border-radius:6px;background:#ffffff14;overflow:hidden}.wdr s i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#236192,#78BE20)}
+.wdr.st s i{background:linear-gradient(90deg,#9b5de5,#f15bb5)}.wd p{color:var(--dim);font-size:14px;margin-top:10px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab{background:#ffffff12;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ab .mq{height:72px;background:#000;display:grid;place-items:center;overflow:hidden}.ab .mq img{width:100%;height:100%;object-fit:cover}
+.ab .mq span{font-size:20px;font-weight:800;letter-spacing:.02em;background:linear-gradient(90deg,#ffd35c,#ff6b6b,#9b5de5);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;padding:0 10px}
+.ab ol{list-style:none;padding:8px 14px 4px;margin:0;flex:1}.ab li{display:grid;grid-template-columns:20px 1fr auto;gap:6px;font-size:15px;padding:3px 0;font-variant-numeric:tabular-nums}
+.ab li i{font-style:normal;color:#ffffff70}.ab li b{font-weight:600}.ab li:first-child b,.ab li:first-child span{color:#ffd35c}
+.ab em{display:block;font-style:normal;font-size:12px;color:#ffffff80;padding:4px 14px 12px}.ab em.new{color:#3ee07a}
+.ab .none{color:#ffffff70;font-size:14px;padding:16px 14px}
+.arec{margin-top:14px}.arec div{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-top:1px solid #ffffff10;font-size:15px}.arec span{color:var(--dim)}
+#games .gk2{margin:20px 4px 10px;color:var(--warm);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+</style>
+<section class="pg" id="games" aria-label="Games">
+<h2>Games</h2>
+<div class="wd" id="wdc" hidden></div>
+<div class="gk2">Arcade high scores</div>
+<div class="agrid" id="agrid"></div>
+<div class="arec" id="arec"></div>
+</section>
+
+<style>
 #photos{padding:0;position:relative;overflow:hidden;background:#05080d}
 #photos .fr{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}#photos .fr.on{opacity:1}.fr img{position:absolute;inset:0;width:100%;height:100%}.fr .bg{object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}.fr .fg{object-fit:contain;transform:scale(1.03);transition:transform 8s linear}.fr.on .fg{transform:none}
 #photos .cap{position:absolute;inset:auto 0 0;padding:90px 24px 100px;background:linear-gradient(transparent,#000c)}
@@ -355,12 +380,12 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if
 let lastT=0,cur='home';function loop(t){requestAnimationFrame(loop);if(t-lastT<15)return;lastT=t;if(!$('party').hidden)confetti();else if(!$('fest').hidden)fdraw()}
 
 /* ---------- pages ---------- */
-const PG=['music','home','today','calendar','groceries','scores','photos'],pager=$('pager');
-const IC={music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',today:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5',calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4',scores:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v5M8 20h8',groceries:'M3 4h2l2.400 11h10.200l2-8H6.200M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM18 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',photos:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 17l5-5 4 4 3-3 6 5M16 9h.01'};
+const PG=['music','home','today','calendar','groceries','scores','games','photos'],pager=$('pager');
+const IC={music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',today:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5',calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4',scores:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v5M8 20h8',groceries:'M3 4h2l2.400 11h10.200l2-8H6.200M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM18 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',games:'M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.400 1.800L15 14H9l-1.600 1.800A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4zM8 11v3M6.500 12.500h3M15.500 12h.01M17.500 13.500h.01',photos:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 17l5-5 4 4 3-3 6 5M16 9h.01'};
 $('nav').innerHTML=PG.map(p=>`<button data-go="${p}" aria-label="${p[0].toUpperCase()+p.slice(1)}"><svg viewBox="0 0 24 24"><path d="${IC[p]}"/></svg></button>`).join('');
 const pgs=[...document.querySelectorAll('.pg')];
 const bgi=[...$('bgs').children];
-function glide(){const x=$('pager').scrollLeft/($('pager').clientWidth||1);bgi.forEach((b,i)=>b.style.opacity=i<=Math.floor(x)?1:Math.max(0,1-(i-x)));if(!still)pgs.forEach((p,i)=>{const o=Math.min(1,Math.abs(x-i));p.style.opacity=1-o*.85;p.style.transform=o&&o<1&&i<6?`scale(${1-o*.07})`:''})}
+function glide(){const x=$('pager').scrollLeft/($('pager').clientWidth||1);bgi.forEach((b,i)=>b.style.opacity=i<=Math.floor(x)?1:Math.max(0,1-(i-x)));if(!still)pgs.forEach((p,i)=>{const o=Math.min(1,Math.abs(x-i));p.style.opacity=1-o*.85;p.style.transform=o&&o<1&&i<7?`scale(${1-o*.07})`:''})}
 function mark(p){cur=p;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.go==p)}
 function go(p,fast){pager.scrollTo({left:PG.indexOf(p)*pager.clientWidth,behavior:fast||still?'instant':'smooth'})}
 pager.addEventListener('scroll',()=>{glide();const p=PG[Math.round(pager.scrollLeft/pager.clientWidth)];if(p&&p!=cur)mark(p)},{passive:true});
@@ -453,7 +478,7 @@ $('nf').onsubmit=async e=>{e.preventDefault();const v=$('note').value.trim();if(
 function reading(){
  const d=new Date();$('hd').textContent='On '+d.toLocaleDateString('en-US',{month:'long',day:'numeric'});const HI=F('history')?.items||[],ago=y=>d.getFullYear()-y;set('hist',HI.map(h=>`<div class="otdi"><b>${h.y}</b><small>${ago(h.y)==1?'Last year':ago(h.y)+' years ago'}</small><p>${esc(h.t)}</p></div>`).join('')||'<div class="it">Nothing yet</div>');otdHome();
  $('wn').textContent=(old('weather',2)&&F('weather')?'The weather has not updated in over two hours. ':'')+'Weather from Open-Meteo. History from Wikipedia. Trivia from The Trivia API.'}
-async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album();bornCard();hubUI();groc();grocPage();if($('cams').hidden&&Date.now()-(cams.at||0)>12e4){cams.at=Date.now();cams()}{const u=S.assistant||'',k=$('askc');k.hidden=!/^https:\/\/claude\.ai\//.test(u);if(!k.hidden)k.href=u}}catch{}weather();scores();cal();board();reading()}
+async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(ver&&n.version!=ver&&$('party').hidden&&$('fest').hidden)return location.reload();ver=n.version;S=n;deck();album();bornCard();hubUI();groc();grocPage();gamesPage();if($('cams').hidden&&Date.now()-(cams.at||0)>12e4){cams.at=Date.now();cams()}{const u=S.assistant||'',k=$('askc');k.hidden=!/^https:\/\/claude\.ai\//.test(u);if(!k.hidden)k.href=u}}catch{}weather();scores();cal();board();reading()}
 
 /* ---------- trivia: first choice is right, shuffled on screen ---------- */
 const MNQ=[["Which team beat the Vikings in their first Super Bowl, in January 1970?", ["Chiefs", "Dolphins", "Steelers", "Raiders"], "Kansas City won Super Bowl IV, 23 to 7."], ["Super Bowl LII was played in Minneapolis. Who won?", ["Eagles", "Patriots", "Falcons", "Seahawks"], "Philadelphia beat New England 41 to 33 in February 2018."], ["The Twins won the World Series in 1987 and what other year?", ["1991", "1984", "1995", "2002"], "They beat the Braves in seven games."], ["On the shortest day of the year, about how much daylight does Minneapolis get?", ["Just under 9 hours", "Just under 7 hours", "About 10 hours", "About 11 hours"], "In late June it gets more than 15 and a half."]];let TQ=MNQ,tday='';
@@ -649,6 +674,18 @@ $('groceries').addEventListener('click',e=>{
   if(e.target.closest('[data-gclear]'))gpost({clear:1});
 });
 $('gform').addEventListener('submit',e=>{e.preventDefault();const v=$('gin').value.trim();if(v){gpost({add:v});$('gin').value='';$('gin').blur()}});
+
+/* ---------- games page: Worduel and arcade high scores ---------- */
+function gamesPage(){
+  const W=S.worduel;if(W&&W.seasons&&W.seasons.length){const cur=W.seasons.at(-1),past=W.seasons.filter(x=>x.done),T=W.target,pct=v=>Math.min(100,v/T*100);
+    const live=!cur.done,c=live?cur:null;
+    $('wdc').innerHTML=`<small>Worduel · Season ${cur.season}${cur.done?' final':''}</small>`+[['Nate',cur.nate,''],['Steph',cur.steph,' st']].map(([n,v,k])=>`<div class="wdr${k}"><span>${n}</span><s><i style="width:${pct(v)}%"></i></s><b>${v}</b></div>`).join('')+`<p>${live?`Race to ${T}. `+(cur.nate==cur.steph?'All tied up.':(cur.nate>cur.steph?'Nate':'Steph')+' leads by '+Math.abs(cur.nate-cur.steph)+'.'):cur.champ+' won Season '+cur.season+'.'}${past.filter(x=>x!==cur).map(x=>` Season ${x.season}: ${x.champ} won ${Math.max(x.nate,x.steph)}\u2013${Math.min(x.nate,x.steph)}.`).join('')}</p>`;$('wdc').hidden=false}
+  const A=S.arcade;if(!A){set('agrid','<p class="none">Arcade scores will show once the cabinet checks in.</p>');return}
+  const fmt=n=>n.toLocaleString('en-US'),dd=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}),fresh=t=>t&&Date.now()-Date.parse(t)<7*864e5;
+  set('agrid',A.games.map(g=>`<div class="ab"><div class="mq">${g.marquee?`<img src="/api/arcade/marquee/${g.rom}.png" alt="${esc(g.title)}">`:`<span>${esc(g.title)}</span>`}</div>${g.top.length?`<ol>${g.top.map((e,i)=>`<li><i>${i+1}</i><span>${esc(e.name||'\u2014')}</span><b>${fmt(e.score)}</b></li>`).join('')}</ol><em class="${fresh(g.changed)?'new':''}">${g.changed?'New high score '+dd(g.changed):'No new scores yet'}</em>`:'<p class="none">Play it once to start the board</p>'}</div>`).join(''));
+  const T2={};for(const g of A.games)T2[g.rom]=g.title;
+  set('arec',A.history.length?'<div class="gk2" style="border:0;padding:0">Recent</div>'+A.history.slice(0,5).map(h=>`<div><b>${esc(h.name||'Someone')} \u00b7 ${esc(T2[h.rom]||h.rom)}</b><span>#${h.rank}, ${fmt(h.score)} \u00b7 ${dd(h.at)}</span></div>`).join(''):'');
+}
 
 }
 </script></body></html>
