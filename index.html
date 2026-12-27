@@ -38,7 +38,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main class="wall" id="wall">
-<div class="bgs" id="bgs"><i style="--a:#33296b;--b:#0f3a5c;--x1:15%;--x2:100%"></i><i style="--a:#0d4a5a;--b:#1c2a6b;--x1:100%;--x2:0%"></i><i style="--a:#1d4d33;--b:#13305e;--x1:0%;--x2:100%"></i><i style="--a:#173f7c;--b:#0e5358;--x1:0%;--x2:100%"></i><i style="--a:#0c5149;--b:#1a2f66;--x1:100%;--x2:10%"></i><i style="--a:#2a2c74;--b:#0c4658;--x1:0%;--x2:100%"></i><i style="--a:#4a1d5e;--b:#0f3a5c;--x1:100%;--x2:0%"></i><i style="--a:#05080e;--b:#05080e;--x1:0%;--x2:0%"></i></div>
+<div class="bgs" id="bgs"><i style="--a:#33296b;--b:#0f3a5c;--x1:15%;--x2:100%"></i><i style="--a:#05080e;--b:#05080e;--x1:0%;--x2:0%"></i><i style="--a:#0d4a5a;--b:#1c2a6b;--x1:100%;--x2:0%"></i><i style="--a:#1d4d33;--b:#13305e;--x1:0%;--x2:100%"></i><i style="--a:#173f7c;--b:#0e5358;--x1:0%;--x2:100%"></i><i style="--a:#0c5149;--b:#1a2f66;--x1:100%;--x2:10%"></i><i style="--a:#2a2c74;--b:#0c4658;--x1:0%;--x2:100%"></i><i style="--a:#4a1d5e;--b:#0f3a5c;--x1:100%;--x2:0%"></i></div>
 <div id="thm" aria-hidden="true"></div><canvas id="wxfx" aria-hidden="true"></canvas>
 <div class="pager" id="pager" tabindex="-1">
 
@@ -96,6 +96,18 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 <small>Demo tunes for now. Plexamp would play here on the wall.</small>
 </div>
 </section>
+
+<style>
+#photos{padding:0;position:relative;overflow:hidden;background:#05080d}
+#photos .fr{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}#photos .fr.on{opacity:1}.fr img{position:absolute;inset:0;width:100%;height:100%}.fr .bg{object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}.fr .fg{object-fit:contain;transform:scale(1.03);transition:transform 8s linear}.fr.on .fg{transform:none}
+#photos .cap{position:absolute;inset:auto 0 0;padding:90px 24px 100px;background:linear-gradient(transparent,#000c)}
+#photos .cap b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.file{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #fff}
+.pbtn{display:flex;gap:8px;margin-top:14px}.pbtn>*{background:#ffffff26;border-radius:22px;padding:0 17px;font-size:15px;font-weight:500}
+</style>
+<section class="pg" id="photos" aria-label="Photos"><div id="frames"></div>
+<div class="cap"><b id="pcap"></b><small id="psub"></small><div class="pbtn"><button id="pp">Back</button><button id="pn">Next</button><button id="pc" hidden></button></div></div></section>
+
 
 <style>
 #home{display:flex;flex-direction:column;padding-top:34px}
@@ -207,9 +219,9 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 <h2>Today</h2>
 <div class="now" id="now"></div>
 <div class="trio" id="trio"></div>
-<h3>Hour by hour</h3><div class="card hr"><div class="hl"><span></span><span>Temp</span><span>Feels</span><span>UV</span></div><div class="hg" id="hg" tabindex="0" aria-label="Hourly forecast, scrolls sideways"></div></div>
-<h3 id="hd"></h3><div class="card otd" id="hist"></div>
+<h3 hidden>Hour by hour</h3><div class="card hr" hidden><div class="hl"><span></span><span>Temp</span><span>Feels</span><span>UV</span></div><div class="hg" id="hg" tabindex="0" aria-label="Hourly forecast, scrolls sideways"></div></div>
 <h3>This week</h3><div class="card" id="wk" style="padding-block:14px"></div>
+<h3 id="hd"></h3><div class="card otd" id="hist"></div>
 <h3 id="th">Trivia</h3><div class="card" id="quiz"><p id="tq"></p><div id="ta"></div><p id="tf" role="status" hidden></p><div class="tn"><small id="ts"></small><button id="tx">Skip</button></div></div>
 
 <small id="wn"></small>
@@ -237,7 +249,7 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 </style>
 <section class="pg" id="calendar" aria-label="Calendar">
 <h2 id="month"></h2><div class="week" id="week"></div><div class="card" id="evs"></div>
-<h3>Family notes</h3><div class="card"><div id="notes"></div><form id="nf"><input id="note" maxlength="80" placeholder="Leave a note" aria-label="Leave a note" autocomplete="off"><button>Post</button></form></div>
+<h3 hidden>Family notes</h3><div class="card cnotes" hidden><div id="notes"></div><form id="nf"><input id="note" maxlength="80" placeholder="Leave a note" aria-label="Leave a note" autocomplete="off"><button>Post</button></form></div>
 <small id="cnote"></small>
 </section>
 
@@ -245,7 +257,7 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 
 <style>
 .hero{text-align:center;padding-block:22px!important}.hero .vs{font-size:min(8.4cqw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:6px 0 14px}
-.rvl{background:#ffffff1f;border:0;border-radius:14px;padding:8px 16px;font-size:16px;font-weight:600;color:#fff}#cd .rvl{font-size:20px;padding:12px 22px}.tlinks{display:flex;gap:8px;margin-top:10px}.tlinks:empty{display:none}.ysd{background:#ffffff14;border:0;border-radius:12px;padding:7px 12px;font-size:14px;color:#fff}.ysd::after{content:'  \203A'}
+.rvl{background:#ffffff1f;border:0;border-radius:14px;padding:8px 16px;font-size:16px;font-weight:600;color:#fff}#cd .rvl{font-size:20px;padding:12px 22px}.tlinks{display:flex;gap:8px;margin-top:10px}.tlinks:empty{display:none}.ysd{background:color-mix(in srgb,var(--c,#7fe3dc) 35%,#ffffff14);border:0;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:600;color:#fff}.ysd::after{content:'  \203A'}
 #ysv{position:absolute;inset:0;z-index:60;background:#07090d;display:flex;flex-direction:column}#ysv[hidden]{display:none}#ysv header{display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px 10px}#ysv header button{background:#ffffff1f;border:0;border-radius:14px;padding:9px 16px;font-size:17px;font-weight:600;color:#fff}#ysv header span{color:var(--dim);font-size:14px}#ysv iframe{flex:1;border:0;width:100%;background:#07090d}
 #cd{font-size:min(10cqw,52px);font-weight:200;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--warm);line-height:1.1}
 .team h4{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600}.team h4 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:10px}
@@ -284,16 +296,7 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 <div class="arec" id="arec"></div>
 </section>
 
-<style>
-#photos{padding:0;position:relative;overflow:hidden;background:#05080d}
-#photos .fr{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}#photos .fr.on{opacity:1}.fr img{position:absolute;inset:0;width:100%;height:100%}.fr .bg{object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.2)}.fr .fg{object-fit:contain;transform:scale(1.03);transition:transform 8s linear}.fr.on .fg{transform:none}
-#photos .cap{position:absolute;inset:auto 0 0;padding:90px 24px 100px;background:linear-gradient(transparent,#000c)}
-#photos .cap b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
-.file{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #fff}
-.pbtn{display:flex;gap:8px;margin-top:14px}.pbtn>*{background:#ffffff26;border-radius:22px;padding:0 17px;font-size:15px;font-weight:500}
-</style>
-<section class="pg" id="photos" aria-label="Photos"><div id="frames"></div>
-<div class="cap"><b id="pcap"></b><small id="psub"></small><div class="pbtn"><button id="pp">Back</button><button id="pn">Next</button><button id="pc" hidden></button></div></div></section>
+
 </div>
 <nav id="nav"></nav>
 <div id="ysv" hidden><header><button id="ysb">‹ Back</button><span>YourScores</span></header><iframe id="ysf" title="Game details"></iframe></div>
@@ -397,12 +400,12 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if
 let lastT=0,cur='home';function loop(t){requestAnimationFrame(loop);if(t-lastT<15)return;lastT=t;if(!$('party').hidden)confetti();else if(!$('fest').hidden)fdraw()}
 
 /* ---------- pages ---------- */
-const PG=['music','home','groceries','today','calendar','scores','games','photos'],pager=$('pager');
+const PG=['music','photos','home','groceries','today','calendar','scores','games'],pager=$('pager');
 const IC={music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',today:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5',calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4',scores:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v5M8 20h8',groceries:'M3 4h2l2.400 11h10.200l2-8H6.200M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM18 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',games:'M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.400 1.800L15 14H9l-1.600 1.800A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4zM8 11v3M6.500 12.500h3M15.500 12h.01M17.500 13.500h.01',photos:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 17l5-5 4 4 3-3 6 5M16 9h.01'};
 $('nav').innerHTML=PG.map(p=>`<button data-go="${p}" aria-label="${p[0].toUpperCase()+p.slice(1)}"><svg viewBox="0 0 24 24"><path d="${IC[p]}"/></svg></button>`).join('');
 const pgs=[...document.querySelectorAll('.pg')];
 const bgi=[...$('bgs').children];
-function glide(){const x=$('pager').scrollLeft/($('pager').clientWidth||1);bgi.forEach((b,i)=>b.style.opacity=i<=Math.floor(x)?1:Math.max(0,1-(i-x)));if(!still)pgs.forEach((p,i)=>{const o=Math.min(1,Math.abs(x-i));p.style.opacity=1-o*.85;p.style.transform=o&&o<1&&i<7?`scale(${1-o*.07})`:''})}
+function glide(){const x=$('pager').scrollLeft/($('pager').clientWidth||1);bgi.forEach((b,i)=>b.style.opacity=i<=Math.floor(x)?1:Math.max(0,1-(i-x)));if(!still)pgs.forEach((p,i)=>{const o=Math.min(1,Math.abs(x-i));p.style.opacity=1-o*.85;p.style.transform=o&&o<1&&p.id!='photos'?`scale(${1-o*.07})`:''})}
 function mark(p){cur=p;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.go==p)}
 function go(p,fast){pager.scrollTo({left:PG.indexOf(p)*pager.clientWidth,behavior:fast||still?'instant':'smooth'})}
 pager.addEventListener('scroll',()=>{glide();const p=PG[Math.round(pager.scrollLeft/pager.clientWidth)];if(p&&p!=cur)mark(p)},{passive:true});
@@ -469,7 +472,7 @@ function pickGame(){const s=F('scores')||[],l=s.map(t=>({t,g:cur1(t)})).filter(x
 function count(){const p=pickGame();if(!p){set('cd','');return}if(p.g.state=='in'){set('cd',REV.has(String(p.g.id))?dash(p.g):`<button class="rvl" data-reveal="${p.g.id}">Show score</button>`);return}const s=Math.floor((Date.parse(p.g.at)-Date.now())/1e3);set('cd',s>0?(s>=86400?Math.floor(s/86400)+(s<172800?' day ':' days '):'')+Math.floor(s%86400/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s':'Game time')}
 function scores(){const s=F('scores');if(!s){set('teams','<p class="it">Scores are not available yet.</p>');$('ha').textContent='';return}const p=pickGame();
  if(p){const d=new Date(p.g.at);$('hk').textContent=p.g.state=='in'?'Live now':'Next game';set('ha',esc(p.t.name)+' '+vs(p.g));$('hw').textContent=p.g.state=='in'?p.g.detail:day(d)+' at '+hm(d);count()}
- set('teams',s.map(t=>{const g=cur1(t),l=t.last,lk=l&&String(l.id),open=!l||REV.has(lk)||Date.now()-Date.parse(l.at)>12*36e5,fresh=!open,dv=(x,w)=>LG[t.name]&&x?`<button class="ysd" data-ys="${x.id}~${LG[t.name]}">${w}</button>`:'';return`<div class="card team" style="--c:${esc(t.color)}"><h4><span><i></i>${esc(t.name)} <small style="font-weight:400">${fresh?'':esc(t.record)}</small></span><span class="form" aria-label="Last five games">${fresh?'':[...t.form].map(x=>x=='W'?x:`<u>${x}</u>`).join('')}</span></h4>${l?`<div class="last"><span>${open?(l.won?'Beat':l.tie?'Tied':'Lost to'):'Last game'} ${vs(l)}</span>${open?`<b>${dash(l)}</b>`:`<button class="rvl" data-reveal="${lk}">Show score</button>`}</div>`:''}<small>${g?g.state=='in'?`Live ${vs(g)}, ${esc(g.detail)}`:`Next ${vs(g)}, ${day(new Date(g.at))} ${hm(new Date(g.at))}`:'No games scheduled'}</small><div class="tlinks">${g&&g.state=='in'?dv(g,'Live game'):''}${l?dv(l,'Last game'):''}</div></div>`}).join(''))}
+ set('teams',s.map(t=>{const g=cur1(t),l=t.last,lk=l&&String(l.id),open=!l||REV.has(lk)||Date.now()-Date.parse(l.at)>12*36e5,fresh=!open,dv=(x,w)=>LG[t.name]&&x?`<button class="ysd" data-ys="${x.id}~${LG[t.name]}">${w}</button>`:'';return`<div class="card team" style="--c:${esc(t.color)}"><h4><span><i></i>${esc(t.name)} <small style="font-weight:400">${fresh?'':esc(t.record)}</small></span><span class="form" aria-label="Last five games">${fresh?'':[...t.form].map(x=>x=='W'?x:`<u>${x}</u>`).join('')}</span></h4>${l?`<div class="last"><span>${open?(l.won?'Beat':l.tie?'Tied':'Lost to'):'Last game'} ${vs(l)}</span>${open?`<b>${dash(l)}</b>`:`<button class="rvl" data-reveal="${lk}">Show score</button>`}</div>`:''}<small>${g?g.state=='in'?`Live ${vs(g)}, ${esc(g.detail)}`:`Next ${vs(g)}, ${day(new Date(g.at))} ${hm(new Date(g.at))}`:'No games scheduled'}</small><div class="tlinks">${g&&g.state=='in'?dv(g,'Live stats & plays'):''}${l?dv(l,'See last game stats'):''}</div></div>`}).join(''))}
 function items(d){const ev=(F('calendar')||[]).filter(e=>{const a=new Date(e.at),b=new Date(e.end),z=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=new Date(z);y.setDate(y.getDate()+1);return a<y&&(b>z||+a==+b&&a>=z)}).map(e=>({at:new Date(e.at),end:new Date(e.end),all:e.allDay||new Date(e.at)<new Date(d.getFullYear(),d.getMonth(),d.getDate()),t:e.title,s:e.where||'',cal:e.cal||''}));
  const gm=(F('scores')||[]).flatMap(t=>t.games.filter(g=>same(new Date(g.at),d)).map(g=>({at:new Date(g.at),end:new Date(+new Date(g.at)+3*36e5),t:`${t.name} ${g.home?'vs':'at'} ${g.opp}`,s:g.tv||'',game:1,team:t.name,color:t.color})));
  const bd=(S.birthdays||[]).filter(b=>b.date.slice(-5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')).map(b=>({at:d,end:d,all:1,t:b.date.length>5?`${b.name} turns ${d.getFullYear()-+b.date.slice(0,4)}`:b.name+"'s birthday",s:'',bday:1}));
@@ -650,7 +653,7 @@ $('hub').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b||hubBusy
 setInterval(async()=>{if(hubBusy||!S.harmony)return;try{const H=await fetch('/api/harmony').then(r=>r.json());if(Array.isArray(H)&&H.length){S.harmony=H;hubUI()}}catch{}},20000);
 function thermoUI(){const T=S.thermostat,el=$('thermo');if(!T||!T.zones?.length){el.hidden=true;return}const nm=n=>n.replace(/^Master /,'').replace(/ Floor$/,'').replace(/^Upper.*/,'Upstairs');
  el.innerHTML=T.zones.map(z=>`<div class="${z.op=='heating'?'heat':z.op=='cooling'?'cool':''}"><b>${Math.round(z.temp)}°</b><small>${esc(nm(z.name))}</small></div>`).join('');el.hidden=false}
-if(/[?&]notes\b/.test(location.search)){const c=$('nf').closest('.card'),w=document.createElement('main');w.id='phone';w.innerHTML='<h2>Family notes</h2><p class="pn">Notes show on the kitchen wall. </p>';w.append(c);document.body.append(w);document.documentElement.classList.add('phone');document.title='Family notes';sleep=()=>{};goNight=()=>{}}
+if(/[?&]notes\b/.test(location.search)){const c=$('nf').closest('.card'),w=document.createElement('main');w.id='phone';w.innerHTML='<h2>Family notes</h2><p class="pn">Notes show on the kitchen wall. </p>';c.hidden=false;w.append(c);document.body.append(w);document.documentElement.classList.add('phone');document.title='Family notes';sleep=()=>{};goNight=()=>{}}
 /* ---------- themes: team colors on game days, snow and rain ---------- */
 const TEAM={Timberwolves:['#0C2340','#236192','#78BE20','#9be34a',1],Vikings:['#4F2683','#2a1250','#FFC62F','#ffd35c',0],Wild:['#154734','#A6192E','#EAAA00','#f2c14e',0],Twins:['#002B5C','#D31145','#B9975B','#ff5577',0],Gophers:['#7A0019','#4a0010','#FFCC33','#ffd666',0]};
 const QS=new URLSearchParams(location.search);let THM='',WXK='',wxp=[],wxr=null;
