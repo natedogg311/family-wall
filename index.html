@@ -206,8 +206,8 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 .hg{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding-right:14px;-webkit-mask-image:linear-gradient(90deg,#000 88%,#0000);mask-image:linear-gradient(90deg,#000 88%,#0000)}.hg::-webkit-scrollbar{display:none}
 .hg div{flex:0 0 54px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}.hg small{font-size:13px}.hg b{font-weight:600}.hg span{color:#a9c9ec}.hg em{font-style:normal;color:#8593a1}.hg em.u{color:var(--warm);font-weight:600}
 .now{display:flex;align-items:center;gap:18px;font-size:22px;font-weight:500}.now small{display:block;font-size:16px;font-weight:400}.now b{font-size:96px;font-weight:200;letter-spacing:-.05em;line-height:1}
-.day{display:grid;grid-template-columns:52px 52px 34px 1fr 34px;gap:8px;align-items:center;min-height:38px;font-size:17px;font-variant-numeric:tabular-nums}
-.day em{font-style:normal;font-size:14px;color:#8fc7ff}.day u{text-decoration:none;color:var(--dim)}
+.day{display:grid;grid-template-columns:52px 62px 34px 1fr 34px;gap:8px;align-items:center;min-height:46px;font-size:17px;font-variant-numeric:tabular-nums}
+.day em{font-style:normal;display:flex;gap:4px;align-items:center}.day em svg{width:28px;height:28px}.day em svg+svg{opacity:.8}.day+.day{border-top:1px solid #ffffff14}.wi{flex:none;overflow:visible}.now .wi{width:104px;height:104px;margin-right:-6px}.hw .wi{width:min(11cqw,64px);height:min(11cqw,64px);margin-right:-4px}.now>b,.hw>b{margin-right:.14em}.now .fc{display:block;font-size:17px;font-weight:400;color:#dbe5ee;margin-top:4px}.day u{text-decoration:none;color:var(--dim)}
 .day s{height:5px;border-radius:3px;background:#ffffff1f;position:relative}.day s i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#6ea8ff,#7fe3dc,#f3e3a1);background-size:var(--w);background-position:var(--p)}
 .it{display:block;padding:13px 0;font-size:18px;line-height:1.3;font-weight:500}.it+.it{border-top:1px solid #ffffff14}.it small{display:block;margin-top:3px;font-weight:400}
 .yr{display:grid;grid-template-columns:62px 1fr;font-size:17px;line-height:1.35}.yr b{font-weight:500;color:var(--warm);font-variant-numeric:tabular-nums}
@@ -459,15 +459,27 @@ let S={feeds:{}},ver='';const F=k=>S.feeds[k]?.data,old=(k,h)=>!S.feeds[k]?.at||
 const day=d=>{const a=new Date(),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()),n=Math.round((z(d)-z(a))/864e5);return n==0?'Today':n==1?'Tomorrow':n==-1?'Yesterday':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
 const same=(a,b)=>a.toDateString()==b.toDateString(),dash=g=>`${g.me}\u2013${g.op}`,vs=g=>(g.home?'vs ':'at ')+esc(g.opp),set=(i,h)=>{if($(i).innerHTML!==h)$(i).innerHTML=h};
 const SKY=c=>c<1?'Clear':c<3?'Partly cloudy':c<4?'Cloudy':c<50?'Fog':c<58?'Drizzle':c<68?'Rain':c<78?'Snow':c<83?'Showers':c<87?'Snow showers':'Storms',UV=u=>u<3?'low':u<6?'moderate':u<8?'high':u<11?'very high':'extreme';
+const SK2=(c,nt)=>c<1?(nt?'Clear':'Sunny'):c<2?(nt?'Mostly clear':'Mostly sunny'):c<3?'Partly cloudy':c<4?'Cloudy':c<50?'Foggy':c<58?'Drizzle':c<68?'Rain':c<78?'Snow':c<83?'Showers':c<87?'Snow showers':'Storms';
+/* soft weather pictures: sun, moon, cloud, rain, snow, storm, fog */
+function wi(c,nt,cl='wi'){c=c??0;const sun='<circle cx="24" cy="24" r="11" fill="#ffd56b"/><circle cx="24" cy="24" r="16" fill="#ffd56b" opacity=".18"/>',moon='<path d="M30 9a15 15 0 1 0 13 22A12 12 0 0 1 30 9z" fill="#cfe1ec"/>',
+ cl1=(x,y,f)=>`<path transform="translate(${x} ${y})" d="M14 40h26a9 9 0 0 0 1-18 12 12 0 0 0-23-2 10 10 0 0 0-4 20z" fill="${f}"/>`,
+ small=nt?moon:sun,drops=(k,col)=>[18,30,42].slice(0,k).map((x,i)=>`<path d="M${x} ${51+i%2*3}l-3 7" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`).join(''),flakes=[18,30,42].map((x,i)=>`<circle cx="${x}" cy="${54+i%2*4}" r="2.6" fill="#ffffff"/>`).join('');
+ let g;if(c<1)g=nt?'<path d="M36 12a18 18 0 1 0 16 26A14 14 0 0 1 36 12z" fill="#cfe1ec"/>':'<circle cx="32" cy="32" r="13" fill="#ffd56b"/><circle cx="32" cy="32" r="19" fill="#ffd56b" opacity=".16"/>';
+ else if(c<3)g=small+cl1(8,10,'#eef3f8');else if(c<4)g=cl1(14,2,'#9fb0c2')+cl1(4,12,'#e6edf4');else if(c<50)g=cl1(6,4,'#c3ced9')+'<path d="M12 52h40M18 59h28" stroke="#c3ced9" stroke-width="3.5" stroke-linecap="round"/>';
+ else{const sn=c>=71&&c<78||c>=85&&c<87,st=c>=95;g=cl1(6,0,st?'#aab8c8':'#e6edf4')+(st?'<path d="M33 41l-7 11h6l-4 10 11-14h-6l4-7z" fill="#ffd56b"/>':sn?flakes:drops(3,'#7cc0ff'))}
+ return`<svg class="${cl}" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`}
+const night=(D,t=new Date())=>D&&D.sr?t<new Date(D.sr)||t>new Date(D.ss):t.getHours()<7||t.getHours()>=17;
+function fcast(w){const n=new Date(),ds=w.days.filter(d=>new Date(d.d+'T23:59')>n),late=n.getHours()>=15,D=late?ds[1]||ds[0]:ds[0],sky=SK2(D.dn>=0?D.dn:D.c),when=late?'tomorrow':'today',sn=D.snow>=1?` About ${Math.round(D.snow)} inch${Math.round(D.snow)==1?'':'es'} of snow.`:'';
+ return{line:`${sky} ${when}, high ${D.hi}°`,full:`${sky} ${when}. High of ${D.hi}°.${sn}`}}
 function weather(){const w=F('weather');if(!w){set('hwx','<b>--</b><span>Weather is not<br>available yet</span>');set('now','<b>--</b><div>No forecast yet</div>');return}
  const n=new Date(),H=w.hours.map(h=>({d:new Date(h[0]),t:h[1],f:h[2],u:h[3],c:h[4],p:h[5],w:h[6]})),td=H.filter(h=>same(h.d,n)),rest=H.filter(h=>h.d>n-36e5),pk=td.reduce((a,b)=>b.u>a.u?b:a,td[0]||H[0]),D0=w.days.find(d=>same(new Date(d.d+'T12:00'),n))||w.days[0],hr=d=>(d.getHours()%12||12)+' '+(d.getHours()<12?'AM':'PM'),left=td.some(h=>h.u&&h.d>n-36e5);
- set('hwx',`<b>${w.now.t}°</b><span>Feels like ${w.now.f}°<br>${pk.u&&left?`UV peaks at ${pk.u}, ${UV(pk.u)}`:pk.u?'UV is done for today':'UV stays at 0 today'}</span>`);
- set('now',`<b>${w.now.t}°</b><div>${SKY(w.now.c)}<small>High ${D0.hi}°, low ${D0.lo}°</small></div>`);
+ const FC=fcast(w),nt=night(D0);set('hwx',`${wi(w.now.c,nt)}<b>${w.now.t}°</b><span>${FC.line}<br>Feels like ${w.now.f}°</span>`);
+ set('now',`${wi(w.now.c,nt)}<b>${w.now.t}°</b><div>${SK2(w.now.c,nt)}<small>High ${D0.hi}°, low ${D0.lo}°</small><span class="fc">${FC.full}</span></div>`);
  set('trio',`<div><small>Feels like</small><b>${w.now.f}°</b></div><div><small>UV peak${pk.u?', '+hr(pk.d):''}</small><b>${pk.u} <em>${UV(pk.u)}</em></b></div><div><small>Gusts</small><b>${w.now.g} <em>mph</em></b></div>`);
  set('hs',strip(rest.slice(0,13),w,hr,D0));
  set('hg',rest.slice(0,24).map((h,i)=>`<div><small>${i?hr(h.d):'Now'}</small><b>${i?h.t:w.now.t}°</b><span>${i?h.f:w.now.f}°</span><em class="${h.u?'u':''}">${h.u}</em></div>`).join(''));
  const ds=w.days.filter(d=>new Date(d.d+'T23:59')>n),a=Math.min(...ds.map(d=>d.lo)),b=Math.max(...ds.map(d=>d.hi))-a||1;
- set('wk',ds.map(d=>{const L=(d.lo-a)/b,R=(d.hi-a)/b,W=R-L||.01,x=new Date(d.d+'T12:00');return`<div class="day"><span>${same(x,n)?'Today':x.toLocaleDateString('en-US',{weekday:'short'})}</span><em>${d.snow>=.1?'Snow':d.p>=40&&d.c>=51?'Rain':''}</em><u>${d.lo}°</u><s><i style="left:${L*100}%;right:${100-R*100}%;--w:${100/W}% 100%;--p:${L/(1-W||1)*100}% 0"></i></s><span>${d.hi}°</span></div>`}).join(''))}
+ set('wk',ds.map(d=>{const L=(d.lo-a)/b,R=(d.hi-a)/b,W=R-L||.01,x=new Date(d.d+'T12:00');return`<div class="day"><span>${same(x,n)?'Today':x.toLocaleDateString('en-US',{weekday:'short'})}</span><em>${wi(d.dn>=0?d.dn:d.c,0,'')}${d.nn>=0?wi(d.nn,1,''):''}</em><u>${d.lo}°</u><s><i style="left:${L*100}%;right:${100-R*100}%;--w:${100/W}% 100%;--p:${L/(1-W||1)*100}% 0"></i></s><span>${d.hi}°</span></div>`}).join(''))}
 const cur1=t=>t.games.find(g=>g.state=='in'||Date.parse(g.at)>Date.now()-4*36e5);
 function pickGame(){const s=F('scores')||[],l=s.map(t=>({t,g:cur1(t)})).filter(x=>x.g);return l.find(x=>x.g.state=='in')||l.sort((a,b)=>Date.parse(a.g.at)-Date.parse(b.g.at))[0]}
 function count(){const p=pickGame();if(!p){set('cd','');return}if(p.g.state=='in'){set('cd',REV.has(String(p.g.id))?dash(p.g):`<button class="rvl" data-reveal="${p.g.id}">Show score</button>`);return}const s=Math.floor((Date.parse(p.g.at)-Date.now())/1e3);set('cd',s>0?(s>=86400?Math.floor(s/86400)+(s<172800?' day ':' days '):'')+Math.floor(s%86400/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s':'Game time')}
