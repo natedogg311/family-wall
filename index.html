@@ -19,6 +19,13 @@ small{font-size:14px;color:var(--dim)}
 h2{font-size:38px;font-weight:700;letter-spacing:-.035em;line-height:1.1}h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:24px 4px 10px}
 .wall{position:relative;width:100%;height:100%;overflow:hidden;background:#05080d;container-type:size;user-select:none;-webkit-user-select:none}
 @media(min-width:620px) and (min-aspect-ratio:1/1){.wall{width:auto;height:min(94vh,1180px);aspect-ratio:9/16;border-radius:14px;box-shadow:0 0 0 12px #060708,0 0 0 13px #3a3f45,0 40px 80px 10px #000b}}
+#thm,#wxfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+#thm{opacity:0;transition:opacity 2.5s;background:radial-gradient(120cqw 55cqh at 0% 0%,var(--t1,#0000),#0000 70%),radial-gradient(120cqw 60cqh at 100% 100%,var(--t2,#0000),#0000 70%)}
+#thm.on{opacity:1}
+#thm::after{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(115deg,#0000 38%,var(--t3,#0000) 50%,#0000 62%);opacity:.0;filter:blur(30px);animation:aur 18s ease-in-out infinite alternate}
+#thm.glow::after{opacity:.32}
+@keyframes aur{from{transform:translateX(-18%) translateY(-6%)}to{transform:translateX(18%) translateY(8%)}}
+.wall.asleep #thm,.wall.asleep #wxfx{opacity:0}
 #fx,#day,.bgs,.bgs i{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bgs i{opacity:0;background:radial-gradient(110cqw 62cqh at var(--x1) 0%,var(--a),#0000 72%),radial-gradient(120cqw 60cqh at var(--x2) 88%,var(--b),#0000 70%),#05080e}
 .pager{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:opacity .9s}.pager::-webkit-scrollbar,.pg::-webkit-scrollbar{display:none}
@@ -32,6 +39,7 @@ nav button[aria-current=true]{background:#ffffff24}nav button[aria-current=true]
 </style></head><body>
 <main class="wall" id="wall">
 <div class="bgs" id="bgs"><i style="--a:#33296b;--b:#0f3a5c;--x1:15%;--x2:100%"></i><i style="--a:#0d4a5a;--b:#1c2a6b;--x1:100%;--x2:0%"></i><i style="--a:#173f7c;--b:#0e5358;--x1:0%;--x2:100%"></i><i style="--a:#0c5149;--b:#1a2f66;--x1:100%;--x2:10%"></i><i style="--a:#2a2c74;--b:#0c4658;--x1:0%;--x2:100%"></i><i style="--a:#05080e;--b:#05080e;--x1:0%;--x2:0%"></i></div>
+<div id="thm" aria-hidden="true"></div><canvas id="wxfx" aria-hidden="true"></canvas>
 <div class="pager" id="pager" tabindex="-1">
 
 <style>
@@ -560,5 +568,36 @@ setInterval(async()=>{if(hubBusy||!S.harmony)return;try{const H=await fetch('/ap
 function thermoUI(){const T=S.thermostat,el=$('thermo');if(!T||!T.zones?.length){el.hidden=true;return}const nm=n=>n.replace(/^Master /,'').replace(/ Floor$/,'').replace(/^Upper.*/,'Upstairs');
  el.innerHTML=T.zones.map(z=>`<div class="${z.op=='heating'?'heat':z.op=='cooling'?'cool':''}"><b>${Math.round(z.temp)}°</b><small>${esc(nm(z.name))}</small></div>`).join('');el.hidden=false}
 if(/[?&]notes\b/.test(location.search)){const c=$('nf').closest('.card'),w=document.createElement('main');w.id='phone';w.innerHTML='<h2>Family notes</h2><p class="pn">Notes show on the kitchen wall. </p>';w.append(c);document.body.append(w);document.documentElement.classList.add('phone');document.title='Family notes';sleep=()=>{};goNight=()=>{}}
+/* ---------- themes: team colors on game days, snow and rain ---------- */
+const TEAM={Timberwolves:['#0C2340','#236192','#78BE20','#9be34a',1],Vikings:['#4F2683','#2a1250','#FFC62F','#ffd35c',0],Wild:['#154734','#A6192E','#EAAA00','#f2c14e',0],Twins:['#002B5C','#D31145','#B9975B','#ff5577',0],Gophers:['#7A0019','#4a0010','#FFCC33','#ffd666',0]};
+const QS=new URLSearchParams(location.search);let THM='',WXK='',wxp=[],wxr=null;
+function themeNow(){
+  let team=QS.get('theme')||'';
+  if(!team){const s=F('scores')||[];for(const t of s){const g=cur1(t);if(!g||!TEAM[t.name])continue;const st=Date.parse(g.at);if(g.state=='in'||(g.state!='post'&&st-Date.now()<30*6e4&&Date.now()-st<4*36e5)){team=t.name;break}}}
+  const T=TEAM[team],el=$('thm'),R=document.documentElement.style;
+  if(team!==THM){THM=team;if(T){R.setProperty('--t1',T[0]+'cc');R.setProperty('--t2',T[1]+'b3');R.setProperty('--t3',T[2]);R.setProperty('--warm',T[3]);el.classList.add('on');el.classList.toggle('glow',!!T[4])}else{el.classList.remove('on','glow');R.removeProperty('--warm')}}
+  const w=F('weather'),c=w?.now?.c??-1;let k=QS.get('wx')||'';
+  if(!k)k=(c>=71&&c<=77)||c==85||c==86?'snow':(c>=51&&c<=67)||(c>=80&&c<=82)?'rain':c>=95?'storm':'';
+  if(still)k='';
+  if(k!==WXK){WXK=k;wxp=[];if(k&&!wxr)wxr=requestAnimationFrame(wxdraw)}
+}
+let wxlast=0;
+function wxdraw(t){
+  const cv=$('wxfx');
+  if(!WXK){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);wxr=null;return}
+  wxr=requestAnimationFrame(wxdraw);
+  if(t-wxlast<33||asleep||!$('night').hidden||document.hidden)return;wxlast=t;
+  const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  const snow=WXK=='snow',N=snow?70:WXK=='storm'?140:110;
+  while(wxp.length<N)wxp.push(snow?{x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.4+Math.random()*.9,p:Math.random()*6.28}:{x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*16,v:9+Math.random()*7});
+  if(snow){x.fillStyle='#ffffff';for(const p of wxp){p.y+=p.v;p.p+=.02;p.x+=Math.sin(p.p)*.5;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.globalAlpha=.35+p.r/6;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}
+  else{x.strokeStyle='#a9c8ff';x.lineWidth=1.2;x.globalAlpha=.32;x.beginPath();for(const p of wxp){p.y+=p.v;p.x-=p.v*.12;if(p.y>H+20){p.y=-20;p.x=Math.random()*W*1.1}x.moveTo(p.x,p.y);x.lineTo(p.x+p.l*.12,p.y-p.l)}x.stroke();
+    if(WXK=='storm'&&Math.random()<.003){x.globalAlpha=.25;x.fillStyle='#dfe8ff';x.fillRect(0,0,W,H)}}
+  x.globalAlpha=1;
+}
+themeNow();setInterval(themeNow,20000);
+
 }
 </script></body></html>
