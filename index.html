@@ -470,11 +470,11 @@ function wi(c,nt,cl='wi'){c=c??0;const sun='<circle cx="24" cy="24" r="11" fill=
  return`<svg class="${cl}" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`}
 const night=(D,t=new Date())=>D&&D.sr?t<new Date(D.sr)||t>new Date(D.ss):t.getHours()<7||t.getHours()>=17;
 function fcast(w){const n=new Date(),ds=w.days.filter(d=>new Date(d.d+'T23:59')>n),late=n.getHours()>=15,D=late?ds[1]||ds[0]:ds[0],sky=SK2(D.dn>=0?D.dn:D.c),when=late?'tomorrow':'today',sn=D.snow>=1?` About ${Math.round(D.snow)} inch${Math.round(D.snow)==1?'':'es'} of snow.`:'';
- return{line:`${sky} ${when}, high ${D.hi}°`,full:`${sky} ${when}. High of ${D.hi}°.${sn}`}}
+ return{late,line:`${sky} ${when}, high ${D.hi}°`,full:`${sky} ${when}. High of ${D.hi}°.${sn}`}}
 function weather(){const w=F('weather');if(!w){set('hwx','<b>--</b><span>Weather is not<br>available yet</span>');set('now','<b>--</b><div>No forecast yet</div>');return}
  const n=new Date(),H=w.hours.map(h=>({d:new Date(h[0]),t:h[1],f:h[2],u:h[3],c:h[4],p:h[5],w:h[6]})),td=H.filter(h=>same(h.d,n)),rest=H.filter(h=>h.d>n-36e5),pk=td.reduce((a,b)=>b.u>a.u?b:a,td[0]||H[0]),D0=w.days.find(d=>same(new Date(d.d+'T12:00'),n))||w.days[0],hr=d=>(d.getHours()%12||12)+' '+(d.getHours()<12?'AM':'PM'),left=td.some(h=>h.u&&h.d>n-36e5);
  const FC=fcast(w),nt=night(D0);set('hwx',`${wi(w.now.c,nt)}<b>${w.now.t}°</b><span>${FC.line}<br>Feels like ${w.now.f}°</span>`);
- set('now',`${wi(w.now.c,nt)}<b>${w.now.t}°</b><div>${SK2(w.now.c,nt)}<small>High ${D0.hi}°, low ${D0.lo}°</small><span class="fc">${FC.full}</span></div>`);
+ set('now',`${wi(w.now.c,nt)}<b>${w.now.t}°</b><div>${SK2(w.now.c,nt)}<small>High ${D0.hi}°, low ${D0.lo}°</small>${FC.late?`<span class="fc">${FC.full}</span>`:''}</div>`);
  set('trio',`<div><small>Feels like</small><b>${w.now.f}°</b></div><div><small>UV peak${pk.u?', '+hr(pk.d):''}</small><b>${pk.u} <em>${UV(pk.u)}</em></b></div><div><small>Gusts</small><b>${w.now.g} <em>mph</em></b></div>`);
  set('hs',strip(rest.slice(0,13),w,hr,D0));
  set('hg',rest.slice(0,24).map((h,i)=>`<div><small>${i?hr(h.d):'Now'}</small><b>${i?h.t:w.now.t}°</b><span>${i?h.f:w.now.f}°</span><em class="${h.u?'u':''}">${h.u}</em></div>`).join(''));
