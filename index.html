@@ -220,6 +220,17 @@ html.phone body{display:block!important;height:auto!important;overflow:auto!impo
 .week button{display:grid;justify-items:center;gap:6px;padding:4px 0;font-size:13px;color:var(--dim)}
 .week b{width:42px;height:42px;max-width:100%;display:grid;place-items:center;border-radius:50%;font-size:19px;font-weight:500;color:#fff;transition:background .3s}.week button[aria-pressed=true] b{background:#fff;color:#0a0f15}
 .week i{width:5px;height:5px;border-radius:50%;background:var(--warm)}.week i.no{background:none}
+#evs{background:none;padding:0}
+.cday{display:flex;align-items:baseline;gap:10px;margin:22px 4px 10px}.cday:first-child{margin-top:4px}.cday b{font-size:20px;font-weight:600;letter-spacing:-.01em}.cday span{color:var(--dim);font-size:15px}.cday.today b{color:var(--warm)}
+.cnone{color:#ffffff59;font-size:15px;padding:2px 4px 4px}
+.ce{--c:#7fe3dc;position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;margin-bottom:8px;border-radius:18px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 22%,#ffffff0d),#ffffff0a 70%);overflow:hidden}
+.ce::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.ce .ic{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,#0000)}.ce .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ce .ic img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 2px #0008)}
+.ce .tx{flex:1;min-width:0}.ce .tx b{display:block;font-size:18px;font-weight:600;line-height:1.25}.ce .tx small{display:block;color:#ffffffa8;font-size:14px;margin-top:2px}
+.ce time{font-size:15px;color:#ffffffc8;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:flex-start;padding-top:3px}
+.ce.bday{--c:#ff7eb6;background:linear-gradient(100deg,#ff7eb633,#ffd35c22 60%,#ffffff0a)}.ce.bday .ic{background:linear-gradient(135deg,#ff7eb6,#ffb36b)}
+.ce.game .ic{background:#ffffffeb}.ce.game .ic img{filter:none}
+.ce.party{--c:#b88cff}.ce.holiday{--c:#ffd35c}.ce.travel{--c:#5cc8ff}.ce.health{--c:#5ce1a8}
 .ev{display:grid;grid-template-columns:84px 1fr;padding:14px 0;font-size:18px;font-weight:500}.ev+.ev{border-top:1px solid #ffffff14}.ev time{color:var(--dim);font-size:16px;font-weight:400;padding-top:1px}.ev small{display:block;font-weight:400}
 #notes p{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px;font-weight:500;min-height:50px}#notes p+p{border-top:1px solid #ffffff14}#notes button{font-size:15px;color:var(--dim);font-weight:400}
 #nf{display:flex;gap:8px;padding:6px 0 12px}#nf input{flex:1;height:46px;border:0;border-radius:14px;padding:0 14px;background:#ffffff14;font-size:16px;user-select:text;-webkit-user-select:text}#nf button{padding:0 8px;font-weight:600;color:var(--warm)}::placeholder{color:#a9b4bf}
@@ -458,19 +469,33 @@ function pickGame(){const s=F('scores')||[],l=s.map(t=>({t,g:cur1(t)})).filter(x
 function count(){const p=pickGame();if(!p){set('cd','');return}if(p.g.state=='in'){set('cd',REV.has(String(p.g.id))?dash(p.g):`<button class="rvl" data-reveal="${p.g.id}">Show score</button>`);return}const s=Math.floor((Date.parse(p.g.at)-Date.now())/1e3);set('cd',s>0?(s>=86400?Math.floor(s/86400)+(s<172800?' day ':' days '):'')+Math.floor(s%86400/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s':'Game time')}
 function scores(){const s=F('scores');if(!s){set('teams','<p class="it">Scores are not available yet.</p>');$('ha').textContent='';return}const p=pickGame();
  if(p){const d=new Date(p.g.at);$('hk').textContent=p.g.state=='in'?'Live now':'Next game';set('ha',esc(p.t.name)+' '+vs(p.g));$('hw').textContent=p.g.state=='in'?p.g.detail:day(d)+' at '+hm(d);count()}
- set('teams',s.map(t=>{const g=cur1(t),l=t.last,lk=l&&String(l.id),open=!l||REV.has(lk),fresh=l&&Date.now()-Date.parse(l.at)<30*36e5&&!open,dv=(x,w)=>LG[t.name]&&x?`<button class="ysd" data-ys="${x.id}~${LG[t.name]}">${w}</button>`:'';return`<div class="card team" style="--c:${esc(t.color)}"><h4><span><i></i>${esc(t.name)} <small style="font-weight:400">${fresh?'':esc(t.record)}</small></span><span class="form" aria-label="Last five games">${fresh?'':[...t.form].map(x=>x=='W'?x:`<u>${x}</u>`).join('')}</span></h4>${l?`<div class="last"><span>${open?(l.won?'Beat':l.tie?'Tied':'Lost to'):'Last game'} ${vs(l)}</span>${open?`<b>${dash(l)}</b>`:`<button class="rvl" data-reveal="${lk}">Show score</button>`}</div>`:''}<small>${g?g.state=='in'?`Live ${vs(g)}, ${esc(g.detail)}`:`Next ${vs(g)}, ${day(new Date(g.at))} ${hm(new Date(g.at))}`:'No games scheduled'}</small><div class="tlinks">${g&&g.state=='in'?dv(g,'Live game'):''}${l?dv(l,'Last game'):''}</div></div>`}).join(''))}
-function items(d){const ev=(F('calendar')||[]).filter(e=>{const a=new Date(e.at),b=new Date(e.end),z=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=new Date(z);y.setDate(y.getDate()+1);return a<y&&(b>z||+a==+b&&a>=z)}).map(e=>({at:new Date(e.at),end:new Date(e.end),all:e.allDay||new Date(e.at)<new Date(d.getFullYear(),d.getMonth(),d.getDate()),t:e.title,s:e.where||e.cal}));
- const gm=(F('scores')||[]).flatMap(t=>t.games.filter(g=>same(new Date(g.at),d)).map(g=>({at:new Date(g.at),end:new Date(+new Date(g.at)+3*36e5),t:`${t.name} ${g.home?'vs':'at'} ${g.opp}`,s:'Game',game:1})));
- const bd=(S.birthdays||[]).filter(b=>b.date.slice(-5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')).map(b=>({at:d,end:d,all:1,t:b.date.length>5?`${b.name} turns ${d.getFullYear()-+b.date.slice(0,4)}`:b.name+"'s birthday",s:'Birthday'}));
+ set('teams',s.map(t=>{const g=cur1(t),l=t.last,lk=l&&String(l.id),open=!l||REV.has(lk)||Date.now()-Date.parse(l.at)>12*36e5,fresh=!open,dv=(x,w)=>LG[t.name]&&x?`<button class="ysd" data-ys="${x.id}~${LG[t.name]}">${w}</button>`:'';return`<div class="card team" style="--c:${esc(t.color)}"><h4><span><i></i>${esc(t.name)} <small style="font-weight:400">${fresh?'':esc(t.record)}</small></span><span class="form" aria-label="Last five games">${fresh?'':[...t.form].map(x=>x=='W'?x:`<u>${x}</u>`).join('')}</span></h4>${l?`<div class="last"><span>${open?(l.won?'Beat':l.tie?'Tied':'Lost to'):'Last game'} ${vs(l)}</span>${open?`<b>${dash(l)}</b>`:`<button class="rvl" data-reveal="${lk}">Show score</button>`}</div>`:''}<small>${g?g.state=='in'?`Live ${vs(g)}, ${esc(g.detail)}`:`Next ${vs(g)}, ${day(new Date(g.at))} ${hm(new Date(g.at))}`:'No games scheduled'}</small><div class="tlinks">${g&&g.state=='in'?dv(g,'Live game'):''}${l?dv(l,'Last game'):''}</div></div>`}).join(''))}
+function items(d){const ev=(F('calendar')||[]).filter(e=>{const a=new Date(e.at),b=new Date(e.end),z=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=new Date(z);y.setDate(y.getDate()+1);return a<y&&(b>z||+a==+b&&a>=z)}).map(e=>({at:new Date(e.at),end:new Date(e.end),all:e.allDay||new Date(e.at)<new Date(d.getFullYear(),d.getMonth(),d.getDate()),t:e.title,s:e.where||'',cal:e.cal||''}));
+ const gm=(F('scores')||[]).flatMap(t=>t.games.filter(g=>same(new Date(g.at),d)).map(g=>({at:new Date(g.at),end:new Date(+new Date(g.at)+3*36e5),t:`${t.name} ${g.home?'vs':'at'} ${g.opp}`,s:g.tv||'',game:1,team:t.name,color:t.color})));
+ const bd=(S.birthdays||[]).filter(b=>b.date.slice(-5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')).map(b=>({at:d,end:d,all:1,t:b.date.length>5?`${b.name} turns ${d.getFullYear()-+b.date.slice(0,4)}`:b.name+"'s birthday",s:'',bday:1}));
  return[...bd,...ev,...gm].sort((a,b)=>(b.all||0)-(a.all||0)||a.at-b.at)}
 let di=0;const DD=()=>{const n=new Date();return[...Array(7)].map((_,i)=>new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))};
 function cal(){const D=DD();$('month').textContent=D[di].toLocaleDateString('en-US',{month:'long'});set('week',D.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==di}">${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><i class="${items(d).length?'':'no'}"></i></button>`).join(''));
- set('evs',items(D[di]).map(e=>`<div class="ev"><time>${e.all?'All day':hm(e.at)}</time><div>${esc(e.t)}${e.s?`<small>${esc(e.s)}</small>`:''}</div></div>`).join('')||'<div class="ev"><time></time><div>Nothing planned</div></div>');
+ set('evs',D.map((d,i)=>{const L=items(d);return `<div class="cday${i?'':' today'}" id="cd${i}"><b>${i==0?'Today':i==1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'long'})}</b><span>${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span></div>`+(L.length?L.map(cev).join(''):'<p class="cnone">Nothing planned</p>')}).join(''));
  $('cnote').textContent=!S.hasCalendar?'No calendar connected yet.':old('calendar',1)?'The calendar has not updated in over an hour.':'';
  const n=new Date(),up=DD().slice(0,2).flatMap((d,i)=>items(d).filter(e=>!e.game&&(e.all||e.end>n)).map(e=>({...e,i}))).slice(0,4),p=pickGame();
  const rows=up.map(e=>({go:'calendar',at:e.all?+DD()[e.i]:+e.at,t:e.t,r:(e.i?'Tomorrow':'')+(e.all?e.i?'':'Today':(e.i?' ':'')+hm(e.at))}));if(p&&!soonG().some(x=>x.t===p.t))rows.push({go:'scores',at:Date.parse(p.g.at),t:p.t.name+' '+(p.g.home?'vs ':'at ')+p.g.opp,r:p.g.state=='in'?(REV.has(String(p.g.id))?dash(p.g):'On now'):(day(new Date(p.g.at))+' ').replace('Today ','')+hm(new Date(p.g.at))});
  set('upx',rows.sort((a,b)=>a.at-b.at).map(x=>`<button data-go="${x.go}"><span class="tt">${esc(x.t)}</span><span>${esc(x.r)}</span></button>`).join(''))}
-$('week').onclick=e=>{const b=e.target.closest('button');if(b){di=+b.dataset.d;cal()}};
+const TLOGO={Vikings:'nfl/500/min',Timberwolves:'nba/500/min',Wild:'nhl/500/min',Twins:'mlb/500/min',Lynx:'wnba/500/min'};
+const CI={cake:'M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.500 1 2.500 1 3.500 0s2.500-1 3.500 0 2.500 1 3.500 0 2.500-1 3.500 0M12 12V9M12 6.500c-.8-.8-.8-1.800 0-3 .8 1.200.8 2.200 0 3z',party:'M4 20l5-13 8 8zM14 4l1 2M19 9l2-1M18 3l-2 3M20 14l-3-1',star:'M12 3l2.700 5.500 6 .9-4.350 4.200 1 6L12 16.800 6.650 19.600l1-6L3.300 9.400l6-.9z',plane:'M3 13l7-1 4-8h2l-1.500 8L20 12l1.500-2H23l-1 4 1 4h-1.500L20 16l-5.500 0L16 24h-2l-4-8-7-1z',health:'M12 21s-7-4.500-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 11c0 5.500-7 10-7 10z',cal:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4'};
+const CPAL=['#7fe3dc','#8fb8ff','#ffb36b','#c49bff','#6be3a0','#ff8f8f'],ccol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return CPAL[h%CPAL.length]};
+const svg=k=>`<svg viewBox="0 0 24 24"><path d="${CI[k]}"/></svg>`;
+function cev(e){let k='',ic='',c='';const T=e.t||'';
+  if(e.bday){k='bday';ic=svg('cake')}
+  else if(e.game){k='game';c=e.color||'';ic=TLOGO[e.team]?`<img src="https://a.espncdn.com/i/teamlogos/${TLOGO[e.team]}.png" alt="">`:svg('star')}
+  else if(/party|celebrat|wedding|shower|reunion/i.test(T)){k='party';ic=svg('party')}
+  else if(/christmas|new year|easter|thanksgiving|holiday|eve\b/i.test(T)){k='holiday';ic=svg('star')}
+  else if(/flight|trip|travel|vacation|cabin|airport/i.test(T)){k='travel';ic=svg('plane')}
+  else if(/doctor|dentist|clinic|appointment|eye exam|physical/i.test(T)){k='health';ic=svg('health')}
+  else{c=ccol(e.cal||'x');ic=svg('cal')}
+  const h1=hm(e.at),h2=e.end&&+e.end>+e.at&&!e.game&&same(e.at,e.end)?hm(e.end):'',when=e.all?'All day':h2?(h1.slice(-2)==h2.slice(-2)?h1.slice(0,-3):h1)+'\u2013'+h2:h1;
+  return `<div class="ce ${k}"${c?` style="--c:${esc(c)}"`:''}><div class="ic">${ic}</div><div class="tx"><b>${esc(T)}</b>${e.s?`<small>${esc(e.s)}</small>`:''}</div><time>${e.bday?'':when}</time></div>`}
+$('week').onclick=e=>{const b=e.target.closest('button');if(b){di=+b.dataset.d;cal();const t=$('cd'+di);if(t)t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}};
 const post=o=>fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(n=>{S.notes=n;board();return 1}).catch(()=>toast("Couldn't save that note"));
 let noteArm='',noteArmT;
 $('hn').onclick=async e=>{const b=e.target.closest('[data-clear]');if(!b)return;const id=b.dataset.clear;if(noteArm!=id){noteArm=id;clearTimeout(noteArmT);noteArmT=setTimeout(()=>{noteArm='';board()},5000);board();return}noteArm='';b.textContent='…';try{const r=await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({remove:id})});if(!r.ok)throw 0;const L=await r.json();S.notes=Array.isArray(L)?L:(S.notes||[]).filter(n=>n.id!=id);toast('Note cleared')}catch{toast("Couldn't clear that note")}board()};
@@ -554,7 +579,7 @@ async function gbar(){const L=soonG(),out=[];let hx='';for(const p of L){const g
  if(p===pickGame()?.t||pickGame()?.t===p.t)hx=[x.tv,live?'':x.odds].filter(Boolean).join(' · ');
  const sub=[x.tv,live?'':(x.odds||'').split(',')[0]].filter(Boolean).join(' · ');
  const hide=(live||g.state=='post')&&!REV.has(String(g.id));
- out.push(`<button ${hide?`data-reveal="${esc(String(g.id))}"`:'data-go="scores"'} class="gbb gcard" style="--a:${esc(x.ca)};--b:${esc(x.cb)}" aria-label="${esc(p.t.name+' '+(g.home?'vs':'at')+' '+g.opp)}"><span class="gl"><img src="${esc(x.a)}" alt="">${live&&!hide?`<span class="sc">${esc(x.ms)}–${esc(x.os)}</span>`:live?'<span class="lv">LIVE</span>':`<em>${g.home?'vs':'at'}</em>`}<img src="${esc(x.b)}" alt=""></span><b>${esc(p.t.name)} ${g.home?'vs':'at'} ${esc(g.opp)}</b><span class="gw">${hide?(live?'On now':'Final'):esc(when)}</span>${hide?'<i class="rv">Tap to reveal score</i>':sub?`<i>${esc(sub)}</i>`:''}</button>`)}
+ out.push(`<button ${hide?`data-reveal="${esc(String(g.id))}"`:`data-ys="${esc(String(g.id))}~${LG[p.t.name]}"`} class="gbb gcard" style="--a:${esc(x.ca)};--b:${esc(x.cb)}" aria-label="${esc(p.t.name+' '+(g.home?'vs':'at')+' '+g.opp)}"><span class="gl"><img src="${esc(x.a)}" alt="">${live&&!hide?`<span class="sc">${esc(x.ms)}–${esc(x.os)}</span>`:live?'<span class="lv">LIVE</span>':`<em>${g.home?'vs':'at'}</em>`}<img src="${esc(x.b)}" alt=""></span><b>${esc(p.t.name)} ${g.home?'vs':'at'} ${esc(g.opp)}</b><span class="gw">${hide?(live?'On now':'Final'):esc(when)}</span>${hide?'<i class="rv">Tap to reveal score</i>':sub?`<i>${esc(sub)}</i>`:''}</button>`)}
  set('gb',out.join(''));const h=$('hx');if(h)h.textContent=hx}
 setInterval(gbar,30000);setTimeout(gbar,1500);
 /* DJ between songs: a short script per year, read by the iPad's voice */
@@ -694,8 +719,8 @@ function gamesPage(){
 }
 
 /* ---------- scores page: hidden scores and YourScores deep dive ---------- */
-$('scores').addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');if(r){e.stopPropagation();REV.add(r.dataset.reveal);scores();count();gbar();return}
-  const y=e.target.closest('[data-ys]');if(y){$('ysf').src='https://yourscores.github.io/#g='+y.dataset.ys;$('ysv').hidden=false;poke()}},true);
+$('scores').addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');if(r){e.stopPropagation();REV.add(r.dataset.reveal);scores();count();gbar()}},true);
+$('wall').addEventListener('click',e=>{const y=e.target.closest('[data-ys]');if(y&&!e.target.closest('[data-reveal]')){e.stopPropagation();$('ysf').src='https://yourscores.github.io/#g='+y.dataset.ys;$('ysv').hidden=false;poke()}},true);
 $('ysb').addEventListener('click',()=>{$('ysv').hidden=true;$('ysf').src='about:blank'});
 
 }
