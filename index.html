@@ -720,7 +720,7 @@ function gamesPage(){
 
 /* ---------- scores page: hidden scores and YourScores deep dive ---------- */
 $('scores').addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');if(r){e.stopPropagation();REV.add(r.dataset.reveal);scores();count();gbar()}},true);
-$('wall').addEventListener('click',e=>{const y=e.target.closest('[data-ys]');if(y&&!e.target.closest('[data-reveal]')){e.stopPropagation();$('ysf').src='https://yourscores.github.io/#g='+y.dataset.ys;$('ysv').hidden=false;poke()}},true);
+$('wall').addEventListener('click',e=>{const y=e.target.closest('[data-ys]');if(y&&!e.target.closest('[data-reveal]')){e.stopPropagation();$('ysf').src='https://yourscores.github.io/?teams=mn#g='+y.dataset.ys;$('ysv').hidden=false;poke()}},true);
 $('ysb').addEventListener('click',()=>{$('ysv').hidden=true;$('ysf').src='about:blank'});
 
 }
