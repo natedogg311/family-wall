@@ -544,9 +544,11 @@ function album(){const p=S.photos||[],g=p.length+':'+p.reduce((a,b)=>a+b.at,0);i
 let dead,pi=0;const list=()=>mine.length?mine:demo;
 function frame(u,alt){const f=document.createElement('div'),bg=new Image(),im=new Image();f.className='fr';bg.className='bg';bg.alt='';bg.src=u;im.className='fg';im.alt=alt||'';im.src=u;f.append(bg,im);return f}
 function show(box,i){const L=list(),im=frame(L[i].u,L[i].c);const el=$(box);el.append(im);im.offsetWidth;im.className='fr on';setTimeout(()=>{while(el.children.length>1&&el.firstChild!=im)el.firstChild.remove()},1300)}
-function photo(n){const L=list();pi=(n+L.length)%L.length;show('frames',pi);$('pcap').textContent=L[pi].c;$('psub').textContent='';0}
-$('pn').onclick=()=>photo(pi+1);$('pp').onclick=()=>photo(pi-1);
-setInterval(()=>{if(!$('party').hidden){pi=(pi+1)%list().length;show('pfr',pi)}else if(cur=='photos'&&!asleep)photo(pi+1)},5000);
+let ppz=0,ptk=0;function photo(n){const L=list();pi=(n+L.length)%L.length;show('frames',pi);$('pcap').textContent=L[pi].c;$('psub').textContent=Date.now()<ppz?'Paused. Tap Next or Back for more.':''}
+const phold=()=>{ppz=Date.now()+120000};$('pn').onclick=()=>{phold();photo(pi+1)};$('pp').onclick=()=>{phold();photo(pi-1)};
+$('frames').addEventListener('click',e=>{const W=innerWidth;if(e.clientX<W*.3){phold();photo(pi-1)}else if(e.clientX>W*.7){phold();photo(pi+1)}});
+setInterval(()=>{if(!$('party').hidden){pi=(pi+1)%list().length;show('pfr',pi)}},5000);
+setInterval(()=>{if($('party').hidden&&cur=='photos'&&!asleep&&Date.now()>ppz)photo(pi+1)},6000);
 
 /* ---------- birthday ---------- */
 let cf=[],fxr={w:1,h:1};
